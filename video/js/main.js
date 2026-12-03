@@ -220,7 +220,12 @@ gsap.set('#pfill', { transformOrigin: '0% 50%' });
 gsap.set('.dots u', { scaleX: 0 });
 
 // ---- scene 1 · the hook (voice 0 → 4.9)
-pop('#kicker', 0.1, { duration: .4 });
+// the first frame is a cover that says it at once: school, on the TV. It leaves when "Psst, parents!" ends.
+const coverOut = VO.groups[0][VO.groups[0].length - 1][2] + OFF;
+tl.to('#ctitle', { y: -260, autoAlpha: 0, duration: .32, ease: 'power2.in' }, coverOut - .1);
+tl.to('#ctv, #cstamp', { y: 420, scale: .6, autoAlpha: 0, duration: .34, ease: 'power2.in' }, coverOut - .1);
+tl.to('#ctv', { scaleY: .02, duration: .12, ease: 'power2.in' }, coverOut + .1);
+pop('#kicker', coverOut + .2, { duration: .4 });
 Object.assign(P.leaF.s, { lid: .42, mouth: 1, lean: 5, head: 4 });
 Object.assign(P.papaF.s, { mouth: 1, look: 6, brow: 1 });
 tl.to(H, { in: 0, duration: .5, ease: 'back.out(1.5)' }, 0.02);

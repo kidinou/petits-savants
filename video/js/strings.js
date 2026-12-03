@@ -8,6 +8,8 @@ const STRINGS = {
   en: {
     title: 'Petits Savants · TikTok video',
     kicker: 'Parents of kids aged 2 to 9',
+    cover: 'School<br><span class="hl">on the TV</span> <span class="emo">📺</span>',
+    stamp: 'Ages 2 to 9',
     hook: '<span>What</span> <span>if</span> <span>your</span><br><span>living&#8209;room</span> <span>TV</span><br>'
         + '<span>became…</span><br><span class="hl">a</span> <span class="hl">little</span> <span class="hl">school?</span>',
     prog: 'The French<br>curriculum',
