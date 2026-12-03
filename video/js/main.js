@@ -3,8 +3,30 @@
 // (lip-sync, captions, blinks, confetti, the finger on the phone).
 
 const OFF = 0.35;                 // the voice starts this long after the first frame
-const DURATION = 47.0;
-const V = (voiceSeconds) => voiceSeconds + OFF;
+const VO = VOICES[LANG];
+
+// Every cue below is written in seconds of the French voice. V() moves it onto the voice in use:
+// both voices have the same captions, so their starts and ends (and their words, where a caption has
+// as many words in both) are matching points, and a cue between two of them keeps its place in between.
+function makeWarp(src, dst) {
+  const pts = [[0, 0]];
+  src.forEach((g, i) => {
+    const h = dst[i];
+    if (g.length === h.length) g.forEach((w, k) => pts.push([w[1], h[k][1]]));
+    else pts.push([g[0][1], h[0][1]]);
+    pts.push([g[g.length - 1][2], h[h.length - 1][2]]);
+  });
+  const P = pts.sort((a, b) => a[0] - b[0]).filter((p, i, a) => i === 0 || (p[0] > a[i - 1][0] && p[1] > a[i - 1][1]));
+  return (t) => {
+    if (t >= P[P.length - 1][0]) return t - P[P.length - 1][0] + P[P.length - 1][1];
+    let i = 1; while (P[i][0] < t) i++;
+    const [a0, b0] = P[i - 1], [a1, b1] = P[i];
+    return b0 + (t - a0) * (b1 - b0) / (a1 - a0);
+  };
+}
+const WARP = makeWarp(VOICES.fr.groups, VO.groups);
+const V = (frenchVoiceSeconds) => WARP(frenchVoiceSeconds) + OFF;
+const DURATION = Math.round(V(46.65) * 10) / 10;
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -207,9 +229,11 @@ tl.to(F, { aR: 0, duration: .3 }, V(1.2));
 tl.to(P.papaF.s, { look: -6, brow: -1, duration: .2 }, V(0.5)); hop(P.papaF.s, V(0.5), 16, .3);
 tl.set(P.papaF.s, { mouth: 2 }, V(0.55)); tl.set(P.papaF.s, { mouth: 0 }, V(1.5));
 tl.to(P.papaF.s, { head: -5, duration: .3 }, V(0.6));
-const hookWords = $$('#hook span'), hookAt = [1.44, 1.6, 1.72, 1.92, 2.16, 2.32, 2.72, 3.6, 3.92, 4.4];
-hookWords.forEach((w, i) => tl.fromTo(w, { autoAlpha: 0, y: 34, scale: .7 }, { autoAlpha: 1, y: 0, scale: 1, duration: .3, ease: 'back.out(2.2)' }, V(hookAt[i]) - .06));
-tl.fromTo('#hook .under', { scaleX: 0 }, { scaleX: 1, duration: .45, ease: 'power3.out' }, V(4.35));
+// the hook is the 2nd and 3rd captions: one word of the title per spoken word
+const hookWords = $$('#hook span'), hookAt = [...VO.groups[1], ...VO.groups[2]].map(w => w[1] + OFF);
+if (hookWords.length !== hookAt.length) throw new Error('the hook needs one <span> per word of captions 2 and 3');
+hookWords.forEach((w, i) => tl.fromTo(w, { autoAlpha: 0, y: 34, scale: .7 }, { autoAlpha: 1, y: 0, scale: 1, duration: .3, ease: 'back.out(2.2)' }, hookAt[i] - .06));
+tl.fromTo('#under', { scaleX: 0 }, { scaleX: 1, duration: .45, ease: 'power3.out' }, V(4.35));
 tl.to(S, { glow: 0, duration: .5 }, V(3.5)); tl.to('#schoolglow', { autoAlpha: 1, duration: .5 }, V(3.5));
 $$('.floaty').forEach((f, i) => { pop(f, V(3.62) + i * .16, { ease: 'back.out(2.6)' }); tl.to(f, { y: -46 - i * 8, rotation: (i % 2 ? 9 : -9), duration: 1.3, ease: 'sine.out' }, V(3.62) + i * .16); });
 tl.to(P.leaF.s, { lid: 1, lean: 0, head: 0, duration: .25 }, V(3.7)); tl.set(P.leaF.s, { mouth: 2 }, V(3.75));
@@ -326,9 +350,9 @@ tl.to('#end', { '--r': '1500px', duration: .62, ease: 'power2.inOut' }, V(39.06)
 pop('#eicon', V(39.28));
 tl.fromTo('#etitle span', { autoAlpha: 0, y: 60, scale: .5 }, { autoAlpha: 1, y: 0, scale: 1, duration: .34, ease: 'back.out(2.2)', stagger: .028 }, V(39.3));
 tl.fromTo('#etag', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: .35 }, V(39.75));
-gsap.set('.echip, #ecta', { autoAlpha: 0 });
+gsap.set('.echip, #ecta, #eandroid', { autoAlpha: 0 });
 pop('#ec1', V(40.0)); pop('#ec2', V(41.3)); pop('#ec3', V(42.3));
-pop('#ecta', V(43.7)); tl.set(S, { conf2: V(43.74) }, 0);
+pop('#ecta', V(43.7)); pop('#eandroid', V(43.7) + .18); tl.set(S, { conf2: V(43.74) }, 0);
 for (let k = 0; k < 4; k++) pulse('#ecta', V(44.5) + k * .62, 1.05);
 ['papaE', 'mamanE', 'leaE'].forEach((n, i) => { P[n].s.y = 620; tl.to(P[n].s, { y: 0, duration: .55, ease: 'back.out(1.4)' }, V(39.5) + i * .12); P[n].s.mouth = 2; });
 tl.fromTo('#end .sun', { y: 420 }, { y: 0, duration: .6, ease: 'back.out(1.2)' }, V(39.3));
@@ -442,6 +466,13 @@ function tick(t) {
 window.DURATION = DURATION;
 window.FPS = 30;
 window.renderAt = (t) => { tl.seek(t, false); tick(t); };
-window.ready = Promise.all([document.fonts.ready, ...$$('img').map(i => i.decode().catch(() => {}))]).then(() => { window.renderAt(0); return true; });
+// the yellow line goes under the highlighted words of the hook's last line
+function placeUnder() {
+  const hook = $('#hook'), hl = $$('#hook .hl');
+  const top = Math.max(...hl.map(e => e.offsetTop)), last = hl.filter(e => e.offsetTop === top);
+  const left = Math.min(...last.map(e => e.offsetLeft)), right = Math.max(...last.map(e => e.offsetLeft + e.offsetWidth));
+  Object.assign($('#under').style, { left: hook.offsetLeft + left - 10 + 'px', width: right - left + 20 + 'px', top: hook.offsetTop + top + last[0].offsetHeight * 0.98 + 'px' });
+}
+window.ready = Promise.all([document.fonts.ready, ...$$('img').map(i => i.decode().catch(() => {}))]).then(() => { placeUnder(); window.renderAt(0); return true; });
 if (location.hash.includes('guides')) $('#guides').style.display = 'block';
 if (location.hash.includes('play')) { const t0 = performance.now(); const loop = () => { window.renderAt(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); }; window.ready.then(loop); }

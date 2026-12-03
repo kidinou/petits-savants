@@ -3,3 +3,4 @@ out/frames/
 audio/*.wav
 audio/take*.mp3
 out/*-sans-musique.mp4
+out/*-no-music.mp4

@@ -12,7 +12,7 @@ const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
 page.on('console', m => console.log('[page]', m.text()));
 page.on('pageerror', e => console.log('[error]', e.message));
-await page.goto('file://' + path.resolve('index.html') + guides);
+await page.goto('file://' + path.resolve('index.html') + '?lang=' + (process.env.L || 'fr') + guides);
 await page.evaluate(() => window.ready);
 const files = [];
 for (const [i, t] of times.entries()) {

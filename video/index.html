@@ -36,7 +36,7 @@ svg.layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; 
 #kicker .emo { font-size: 46px; }
 #hook span { display: inline-block; }
 #hook .hl { color: var(--blue); }
-#hook .under { position: absolute; left: 70px; top: 352px; width: 860px; height: 20px; border-radius: 9px; background: var(--sun); transform-origin: 0 50%; }
+#under { position: absolute; left: 0; top: 0; width: 0; height: 20px; border-radius: 9px; background: var(--sun); transform-origin: 0 50%; }
 #tvglow { position: absolute; left: -100px; top: 1080px; width: 1280px; height: 900px; pointer-events: none;
   background: radial-gradient(ellipse at 50% 100%, rgba(120, 190, 255, .75), rgba(120, 190, 255, 0) 65%); mix-blend-mode: screen; }
 #schoolglow { position: absolute; left: -100px; top: 1080px; width: 1280px; height: 900px;
@@ -133,6 +133,8 @@ svg.layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; 
 #ecta { position: absolute; left: 150px; top: 1164px; width: 780px; height: 124px; border-radius: 40px; background: var(--green); color: #fff; font-size: 52px;
   display: flex; align-items: center; justify-content: center; gap: 18px; box-shadow: inset 0 -12px 0 var(--green-dark), 0 16px 0 rgba(0, 0, 0, .16); }
 #ecta svg { width: 54px; height: 54px; }
+#eandroid { position: absolute; left: 0; top: 1314px; width: 1080px; text-align: center; color: #fff; font-size: 44px; }
+#eandroid:empty { display: none; }
 
 /* ---------- the host: fox and speech bubble ---------- */
 #host { position: absolute; left: 14px; top: 786px; width: 296px; height: 370px; transform-origin: 50% 97%; }
@@ -158,8 +160,8 @@ svg.layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; 
   <div id="s1" class="set">
     <div class="wall"></div><div class="floor"></div>
     <svg class="bunting" viewBox="0 0 1080 150"></svg>
-    <div id="kicker"><div><span class="emo">👋</span>Parents d'enfants de 2 à 9 ans</div></div>
-    <h1 id="hook"><span>Et</span> <span>si</span> <span>la</span> <span>télé</span><br><span>du</span> <span>salon</span> <span>devenait…</span><br><span class="hl">une</span> <span class="hl">petite</span> <span class="hl">école&nbsp;?</span><i class="under"></i></h1>
+    <div id="kicker"><div><span class="emo">👋</span><span data-t="kicker">Parents d'enfants de 2 à 9 ans</span></div></div>
+    <h1 id="hook" data-t="hook"><span>Et</span> <span>si</span> <span>la</span> <span>télé</span><br><span>du</span> <span>salon</span> <span>devenait…</span><br><span class="hl">une</span> <span class="hl">petite</span> <span class="hl">école&nbsp;?</span></h1><i id="under"></i>
     <svg id="s1svg" class="layer" viewBox="0 0 1080 1920"></svg>
     <div id="tvglow"></div><div id="schoolglow"></div>
     <div class="floaty emo" style="left:70px;top:742px">✏️</div>
@@ -190,10 +192,10 @@ svg.layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; 
       <div id="toast">Presque&nbsp;!</div>
     </div><div id="glare"></div></div><div id="tvled"></div></div>
 
-    <div class="widget chiph" id="w-prog"><span class="emo">📚</span><span>Le programme<br>de l'école</span></div>
+    <div class="widget chiph" id="w-prog"><span class="emo">📚</span><span data-t="prog">Le programme<br>de l'école</span></div>
     <div id="w-klass"></div>
-    <div class="widget step" id="w-step1" style="top:1180px"><b><i style="background:#8A57E8">1</i>La leçon</b><p>En images, et lue à voix haute <span class="emo">🔊</span></p></div>
-    <div class="widget step" id="w-step2" style="top:1350px"><b><i style="background:#22A447">2</i>5 exercices</b><div class="dots"><span><u></u></span><span><u></u></span><span><u></u></span><span><u></u></span><span><u></u></span></div></div>
+    <div class="widget step" id="w-step1" style="top:1180px"><b><i style="background:#8A57E8">1</i><span data-t="lesson">La leçon</span></b><p><span data-t="lessonSub">En images, et lue à voix haute</span> <span class="emo">🔊</span></p></div>
+    <div class="widget step" id="w-step2" style="top:1350px"><b><i style="background:#22A447">2</i><span data-t="exos">5 exercices</span></b><div class="dots"><span><u></u></span><span><u></u></span><span><u></u></span><span><u></u></span><span><u></u></span></div></div>
 
     <svg id="roomsvg" class="layer" viewBox="0 0 1080 1920"></svg>
 
@@ -212,14 +214,14 @@ svg.layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; 
       <div id="flash"></div>
       <div id="finger"></div>
     </div></div>
-    <div id="noinstall"><i><svg viewBox="0 0 24 24" width="40" height="40"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#22A447" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Rien à installer</div>
+    <div id="noinstall"><i><svg viewBox="0 0 24 24" width="40" height="40"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#22A447" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span data-t="noinstall">Rien à installer</span></div>
 
     <svg id="peeksvg" class="layer" viewBox="0 0 1080 1920"></svg>
     <div id="board">
-      <div class="feat" id="f1"><i class="emo" style="background:#D6ECFB">⏱️</i><span>Temps d'écran<br>limité</span></div>
-      <div class="feat" id="f2"><i class="emo" style="background:#DDF3E3">📈</i><span>Progrès<br>bien visibles</span></div>
-      <div class="feat" id="f3"><i class="emo" style="background:#FFE3DE">🚫</i><span>Zéro<br>pub</span></div>
-      <div class="feat" id="f4"><i class="emo" style="background:#FFF0C7">🔒</i><span>Aucune donnée<br>collectée</span></div>
+      <div class="feat" id="f1"><i class="emo" style="background:#D6ECFB">⏱️</i><span data-t="f1">Temps d'écran<br>limité</span></div>
+      <div class="feat" id="f2"><i class="emo" style="background:#DDF3E3">📈</i><span data-t="f2">Progrès<br>bien visibles</span></div>
+      <div class="feat" id="f3"><i class="emo" style="background:#FFE3DE">🚫</i><span data-t="f3">Zéro<br>pub</span></div>
+      <div class="feat" id="f4"><i class="emo" style="background:#FFF0C7">🔒</i><span data-t="f4">Aucune donnée<br>collectée</span></div>
     </div>
     <svg id="handsvg" class="layer" viewBox="0 0 1080 1920"></svg>
   </div>
@@ -229,11 +231,12 @@ svg.layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; 
     <div class="ring"></div>
     <img id="eicon" src="../img/icon.png" alt="">
     <div id="etitle"></div>
-    <div id="etag">L'école à la maison, sur la télé</div>
-    <div class="echip" id="ec1" style="left:118px;top:568px"><span class="emo">📚</span>151 leçons</div>
-    <div class="echip" id="ec2" style="left:560px;top:568px"><span class="emo">🎒</span>De 2 à 9 ans</div>
-    <div class="echip" id="ec3" style="left:206px;top:686px"><span class="emo">🎁</span>Gratuit pour commencer</div>
-    <div id="ecta"><svg viewBox="0 0 24 24"><path d="M4 3.5v17a1 1 0 0 0 1.5.86l14.5-8.5a1 1 0 0 0 0-1.72L5.5 2.64A1 1 0 0 0 4 3.5z" fill="#fff"/></svg>Bientôt sur Google Play</div>
+    <div id="etag" data-t="etag">L'école à la maison, sur la télé</div>
+    <div class="echip" id="ec1" style="left:118px;top:568px"><span class="emo">📚</span><span data-t="ec1">151 leçons</span></div>
+    <div class="echip" id="ec2" style="left:560px;top:568px"><span class="emo" data-t="ec2Emoji">🎒</span><span data-t="ec2">De 2 à 9 ans</span></div>
+    <div class="echip" id="ec3" style="left:206px;top:686px"><span class="emo">🎁</span><span data-t="ec3">Gratuit pour commencer</span></div>
+    <div id="ecta"><svg viewBox="0 0 24 24"><path d="M4 3.5v17a1 1 0 0 0 1.5.86l14.5-8.5a1 1 0 0 0 0-1.72L5.5 2.64A1 1 0 0 0 4 3.5z" fill="#fff"/></svg><span data-t="cta">Bientôt sur Google Play</span></div>
+    <div id="eandroid" data-t="android"></div>
     <svg id="endsvg" class="layer" viewBox="0 0 1080 1920"></svg>
     <div class="sun"></div>
   </div>
@@ -245,7 +248,9 @@ svg.layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; 
   <div id="guides"><div style="left:0;top:0;width:1080px;height:126px"></div><div style="left:0;top:1520px;width:1080px;height:400px"></div><div style="left:960px;top:126px;width:120px;height:1394px"></div><div style="left:0;top:126px;width:60px;height:1394px"></div></div>
 </div>
 <script src="node_modules/gsap/dist/gsap.min.js"></script>
-<script src="js/data.js"></script>
+<script src="js/data-fr.js"></script>
+<script src="js/data-en.js"></script>
+<script src="js/strings.js"></script>
 <script src="js/characters.js"></script>
 <script src="js/main.js"></script>
 </body>

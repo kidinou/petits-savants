@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Synthesises the sound effects and the music bed (numpy only), then mixes them with the voice.
 
-Writes audio/sfx.wav, audio/music.wav, audio/mix.wav (voice + effects + music)
-and audio/mix-sans-musique.wav (voice + effects). Cue times follow js/main.js."""
-import subprocess, wave
+    python3 make_audio.py [fr|en]
+
+Writes audio/mix[-en].wav (voice + effects + music) and audio/mix-sans-musique.wav or audio/mix-en-no-music.wav
+(voice + effects). Cue times follow js/main.js: written in seconds of the French voice, moved onto the other
+voice the same way (see makeWarp in js/main.js)."""
+import json, math, subprocess, sys, wave
 from pathlib import Path
 import numpy as np
 
@@ -11,8 +14,42 @@ HERE = Path(__file__).parent
 AUD = HERE / "audio"
 SR = 44100
 OFF = 0.35          # same as OFF in js/main.js
-DUR = 47.0
-V = lambda t: t + OFF
+LANG = sys.argv[1] if len(sys.argv) > 1 else "fr"
+VOICE_FILE = {"fr": "voix.mp3"}.get(LANG, f"voice-{LANG}.mp3")
+SUFFIX = "" if LANG == "fr" else f"-{LANG}"
+NO_MUSIC = "sans-musique" if LANG == "fr" else "no-music"
+
+def load_groups(lang):
+    s = (HERE / "js" / f"data-{lang}.js").read_text()
+    key = f").{lang} = "
+    return json.loads(s[s.index(key) + len(key):s.rindex("}") + 1])["groups"]
+
+def make_warp(src, dst):
+    pts = [(0.0, 0.0)]
+    for g, h in zip(src, dst):
+        if len(g) == len(h):
+            pts += [(w[1], x[1]) for w, x in zip(g, h)]
+        else:
+            pts.append((g[0][1], h[0][1]))
+        pts.append((g[-1][2], h[-1][2]))
+    pts.sort()
+    P = [pts[0]]
+    for p in pts[1:]:
+        if p[0] > P[-1][0] and p[1] > P[-1][1]:
+            P.append(p)
+    def warp(t):
+        if t >= P[-1][0]:
+            return t - P[-1][0] + P[-1][1]
+        i = 1
+        while P[i][0] < t:
+            i += 1
+        (a0, b0), (a1, b1) = P[i - 1], P[i]
+        return b0 + (t - a0) * (b1 - b0) / (a1 - a0)
+    return warp
+
+WARP = make_warp(load_groups("fr"), load_groups(LANG))
+V = lambda t: WARP(t) + OFF
+DUR = math.floor(V(46.65) * 10 + 0.5) / 10
 rnd = np.random.default_rng(7)
 
 def buf(): return np.zeros((int(DUR * SR) + SR, 2), dtype=np.float64)
@@ -109,7 +146,7 @@ def make_sfx():
 
 def make_music():
     b = buf()
-    BAR = 34.3 / 15                      # 105 bpm: the room starts on a bar, the end card too
+    BAR = (V(39.06) - V(4.76)) / 15      # about 105 bpm: the room starts on a bar, the end card too
     T0 = V(4.76) - 2 * BAR
     beat = BAR / 4
     CH = [(60, 64, 67), (55, 59, 62), (57, 60, 64), (53, 57, 60)]      # C, G, Am, F
@@ -119,10 +156,10 @@ def make_music():
     nbars = int((DUR - T0) / BAR) + 1
     for bar in range(nbars):
         t0 = T0 + bar * BAR
-        if t0 > 46.4: break
+        if t0 > DUR - 0.6: break
         ch = CH[bar % 4]
         intro, calm, final = bar < 2, 13 <= bar < 15, bar >= 15
-        last = t0 + BAR > 46.4
+        last = t0 + BAR > DUR - 0.6
         if last:                                                    # closing chord
             for n in (48, 60, 64, 67, 72, 76):
                 put(b, marimba(midi(n), 1.6, .25), t0, .16)
@@ -162,15 +199,22 @@ def save(path, b):
 def main():
     sfx, music = make_sfx(), make_music()
     print("sfx peak %.2f  music peak %.2f" % (np.abs(sfx).max(), np.abs(music).max()))
-    save(AUD / "sfx.wav", sfx); save(AUD / "music.wav", music)
-    voice = ["-i", str(AUD / "voix.mp3")]
+    sfx_wav, music_wav = AUD / f"sfx{SUFFIX}.wav", AUD / f"music{SUFFIX}.wav"
+    save(sfx_wav, sfx); save(music_wav, music)
+    voice = ["-i", str(AUD / VOICE_FILE)]
+    # every voice is brought to the loudness of the French one, so the music and effects sit the same under it
+    def lufs(path):
+        log = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
+        return float(log[log.rindex("I:") + 2:].split()[0])
+    vgain = lufs(AUD / "voix.mp3") - lufs(AUD / VOICE_FILE)
+    print(f"voice gain {vgain:+.1f} dB")
     # voice up front; the music sits well under it and comes up on the end card
     def mix(out, with_music):
-        ins = voice + ["-i", str(AUD / "sfx.wav")] + (["-i", str(AUD / "music.wav")] if with_music else [])
-        f = (f"[0:a]adelay={int(OFF * 1000)}:all=1,aresample={SR},pan=stereo|c0=c0|c1=c0[v];"
+        ins = voice + ["-i", str(sfx_wav)] + (["-i", str(music_wav)] if with_music else [])
+        f = (f"[0:a]adelay={int(OFF * 1000)}:all=1,aresample={SR},pan=stereo|c0=c0|c1=c0,volume={vgain:.2f}dB[v];"
              f"[1:a]volume=0.9[s];")
         if with_music:
-            f += ("[2:a]volume='if(lt(t,39.4),0.34,if(lt(t,45.4),0.48,0.80))':eval=frame,aecho=0.8:0.5:60:0.18[m];"
+            f += (f"[2:a]volume='if(lt(t,{V(39.05):.2f}),0.34,if(lt(t,{V(45.05):.2f}),0.48,0.80))':eval=frame,aecho=0.8:0.5:60:0.18[m];"
                   "[v][s][m]amix=inputs=3:normalize=0:duration=longest[x];")
         else:
             f += "[v][s]amix=inputs=2:normalize=0:duration=longest[x];"
@@ -185,7 +229,8 @@ def main():
                         "-ar", str(SR), "-ac", "2", "-c:a", "pcm_s16le", str(out)], check=True)
         pre.unlink()
         print(f"{out.name}: {loud:.1f} LUFS before, gain {gain:+.1f} dB")
-    mix(AUD / "mix.wav", True); mix(AUD / "mix-sans-musique.wav", False)
+    print(f"{LANG}: {DUR} s")
+    mix(AUD / f"mix{SUFFIX}.wav", True); mix(AUD / f"mix{SUFFIX}-{NO_MUSIC}.wav", False)
 
 if __name__ == "__main__":
     main()

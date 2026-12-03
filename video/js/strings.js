@@ -1,0 +1,40 @@
+// On-screen text per language. French is what index.html holds; other languages replace the
+// elements marked data-t="key". Pick the language with ?lang=en in the page address.
+// The app's own screens (screenshots, the phone slate, the "Presque !" toast) stay in French: the app is in French.
+
+window.LANG = new URLSearchParams(location.search).get('lang') || 'fr';
+
+const STRINGS = {
+  en: {
+    title: 'Petits Savants · TikTok video',
+    kicker: 'Parents of kids aged 2 to 9',
+    hook: '<span>What</span> <span>if</span> <span>your</span><br><span>living&#8209;room</span> <span>TV</span><br>'
+        + '<span>became…</span> <span class="hl">a</span> <span class="hl">little</span><br><span class="hl">French</span> <span class="hl">school?</span>',
+    prog: 'The French<br>curriculum',
+    lesson: 'The lesson',
+    lessonSub: 'In pictures, read aloud',
+    exos: '5 exercises',
+    noinstall: 'Nothing to install',
+    f1: 'Screen time<br>limits', f2: 'Clear<br>progress', f3: 'Zero<br>ads', f4: 'No data<br>collected',
+    etag: 'School at home, on the TV',
+    ec1: '151 lessons', ec2: 'All in French', ec2Emoji: '🇫🇷', ec3: 'Free to start',
+    cta: 'Get it on Google Play',
+    android: 'For Android TV',
+    // layout tweaks for the longer English lines
+    css: '#hook { top: 318px; font-size: 84px; } #ec3 { left: 540px !important; translate: -50% 0; }',
+  },
+};
+
+{
+  const s = STRINGS[window.LANG];
+  if (s) {
+    document.documentElement.lang = window.LANG;
+    document.title = s.title;
+    if (s.css) document.head.insertAdjacentHTML('beforeend', `<style>${s.css}</style>`);
+    for (const el of document.querySelectorAll('[data-t]')) {
+      const k = el.dataset.t;
+      if (k in s) el.innerHTML = s[k];
+    }
+  }
+  document.body.dataset.lang = window.LANG;
+}
