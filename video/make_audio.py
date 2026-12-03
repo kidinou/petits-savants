@@ -17,12 +17,13 @@ OFF = 0.35          # same as OFF in js/main.js
 LANG = sys.argv[1] if len(sys.argv) > 1 else "fr"
 VOICE_FILE = {"fr": "voix.mp3"}.get(LANG, f"voice-{LANG}.mp3")
 SUFFIX = "" if LANG == "fr" else f"-{LANG}"
-NO_MUSIC = "sans-musique" if LANG == "fr" else "no-music"
+NO_MUSIC = "sans-musique" if LANG.split("-")[0] == "fr" else "no-music"
 
-def load_groups(lang):
+def load_data(lang):
     s = (HERE / "js" / f"data-{lang}.js").read_text()
-    key = f").{lang} = "
-    return json.loads(s[s.index(key) + len(key):s.rindex("}") + 1])["groups"]
+    key = " = "
+    return json.loads(s[s.index(key) + len(key):s.rindex("}") + 1])
+def load_groups(lang): return load_data(lang)["groups"]
 
 def make_warp(src, dst):
     pts = [(0.0, 0.0)]
@@ -47,13 +48,22 @@ def make_warp(src, dst):
         return b0 + (t - a0) * (b1 - b0) / (a1 - a0)
     return warp
 
-WARP = make_warp(load_groups("fr"), load_groups(LANG))
-V = lambda t: WARP(t) + OFF
+DATA = load_data(LANG)
+if "map" in DATA:
+    # another cut of the film: cues land where the film shows them; cues in a part that was cut are dropped
+    from build_data import master_to_voice
+    def V(t):
+        v = master_to_voice(DATA["map"], t)
+        return float("nan") if v is None else v + OFF
+else:
+    WARP = make_warp(load_groups("fr"), DATA["groups"])
+    V = lambda t: WARP(t) + OFF
 DUR = math.floor(V(46.65) * 10 + 0.5) / 10
 rnd = np.random.default_rng(7)
 
 def buf(): return np.zeros((int(DUR * SR) + SR, 2), dtype=np.float64)
 def put(b, sig, t, gain=1.0, pan=0.0):
+    if math.isnan(t): return
     i = int(t * SR)
     if i < 0: sig, i = sig[-i:], 0
     n = min(len(sig), len(b) - i)

@@ -1,0 +1,717 @@
+[
+{
+"text": "[mischievously]",
+"start": 0,
+"end": 0.124
+},
+{
+"text": "Psst,",
+"start": 0.142,
+"end": 0.4
+},
+{
+"text": "les",
+"start": 0.48,
+"end": 0.56
+},
+{
+"text": "parents",
+"start": 0.64,
+"end": 0.88
+},
+{
+"text": "!",
+"start": 1.2,
+"end": 1.24
+},
+{
+"text": "Votre",
+"start": 1.28,
+"end": 1.44
+},
+{
+"text": "enfant",
+"start": 1.52,
+"end": 1.76
+},
+{
+"text": "adore",
+"start": 1.84,
+"end": 2.16
+},
+{
+"text": "la",
+"start": 2.24,
+"end": 2.32
+},
+{
+"text": "télé",
+"start": 2.36,
+"end": 2.56
+},
+{
+"text": "?",
+"start": 2.88,
+"end": 2.933
+},
+{
+"text": "Et",
+"start": 2.987,
+"end": 3.04
+},
+{
+"text": "si",
+"start": 3.08,
+"end": 3.12
+},
+{
+"text": "elle",
+"start": 3.2,
+"end": 3.28
+},
+{
+"text": "lui",
+"start": 3.307,
+"end": 3.36
+},
+{
+"text": "apprenait",
+"start": 3.44,
+"end": 3.76
+},
+{
+"text": "à",
+"start": 3.8,
+"end": 3.84
+},
+{
+"text": "lire",
+"start": 3.88,
+"end": 4.16
+},
+{
+"text": "?",
+"start": 4.4,
+"end": 4.411
+},
+{
+"text": "[excited]",
+"start": 4.423,
+"end": 4.469
+},
+{
+"text": "Avec",
+"start": 4.48,
+"end": 4.72
+},
+{
+"text": "Petits",
+"start": 4.8,
+"end": 4.96
+},
+{
+"text": "Savants,",
+"start": 5.04,
+"end": 5.52
+},
+{
+"text": "chaque",
+"start": 5.6,
+"end": 5.76
+},
+{
+"text": "minute",
+"start": 5.84,
+"end": 6.08
+},
+{
+"text": "d'écran",
+"start": 6.133,
+"end": 6.4
+},
+{
+"text": "compte",
+"start": 6.48,
+"end": 6.72
+},
+{
+"text": "!",
+"start": 7.04,
+"end": 7.06
+},
+{
+"text": "L'appli",
+"start": 7.08,
+"end": 7.36
+},
+{
+"text": "qui",
+"start": 7.44,
+"end": 7.52
+},
+{
+"text": "suit",
+"start": 7.6,
+"end": 7.76
+},
+{
+"text": "le",
+"start": 7.8,
+"end": 7.84
+},
+{
+"text": "programme",
+"start": 7.92,
+"end": 8.24
+},
+{
+"text": "de",
+"start": 8.28,
+"end": 8.32
+},
+{
+"text": "l'école,",
+"start": 8.373,
+"end": 8.84
+},
+{
+"text": "de",
+"start": 8.88,
+"end": 8.92
+},
+{
+"text": "la",
+"start": 8.96,
+"end": 9.12
+},
+{
+"text": "toute",
+"start": 9.173,
+"end": 9.28
+},
+{
+"text": "petite",
+"start": 9.36,
+"end": 9.52
+},
+{
+"text": "section",
+"start": 9.6,
+"end": 10
+},
+{
+"text": "au",
+"start": 10.08,
+"end": 10.24
+},
+{
+"text": "CE2.",
+"start": 10.32,
+"end": 10.987
+},
+{
+"text": "D'abord,",
+"start": 11.013,
+"end": 11.6
+},
+{
+"text": "une",
+"start": 11.68,
+"end": 11.76
+},
+{
+"text": "vraie",
+"start": 11.8,
+"end": 11.96
+},
+{
+"text": "leçon",
+"start": 12,
+"end": 12.48
+},
+{
+"text": ":",
+"start": 12.507,
+"end": 12.533
+},
+{
+"text": "en",
+"start": 12.56,
+"end": 12.64
+},
+{
+"text": "images,",
+"start": 12.72,
+"end": 13.24
+},
+{
+"text": "et",
+"start": 13.28,
+"end": 13.36
+},
+{
+"text": "lue",
+"start": 13.44,
+"end": 13.52
+},
+{
+"text": "à",
+"start": 13.68,
+"end": 13.707
+},
+{
+"text": "voix",
+"start": 13.733,
+"end": 13.84
+},
+{
+"text": "haute.",
+"start": 13.88,
+"end": 14.36
+},
+{
+"text": "Ensuite,",
+"start": 14.4,
+"end": 15
+},
+{
+"text": "5",
+"start": 15.04,
+"end": 15.2
+},
+{
+"text": "exercices.",
+"start": 15.28,
+"end": 16.053
+},
+{
+"text": "On",
+"start": 16.107,
+"end": 16.16
+},
+{
+"text": "répond",
+"start": 16.24,
+"end": 16.48
+},
+{
+"text": "avec",
+"start": 16.56,
+"end": 16.72
+},
+{
+"text": "la",
+"start": 16.8,
+"end": 16.84
+},
+{
+"text": "télécommande",
+"start": 16.88,
+"end": 17.6
+},
+{
+"text": ":",
+"start": 17.627,
+"end": 17.653
+},
+{
+"text": "1,",
+"start": 17.68,
+"end": 18.107
+},
+{
+"text": "2,",
+"start": 18.133,
+"end": 18.507
+},
+{
+"text": "3",
+"start": 18.533,
+"end": 18.88
+},
+{
+"text": "ou",
+"start": 18.92,
+"end": 18.96
+},
+{
+"text": "4",
+"start": 19.04,
+"end": 19.28
+},
+{
+"text": "!",
+"start": 19.6,
+"end": 19.627
+},
+{
+"text": "Une",
+"start": 19.653,
+"end": 19.68
+},
+{
+"text": "erreur",
+"start": 19.88,
+"end": 20.08
+},
+{
+"text": "?",
+"start": 20.32,
+"end": 20.331
+},
+{
+"text": "[warmly]",
+"start": 20.343,
+"end": 20.389
+},
+{
+"text": "Presque",
+"start": 20.4,
+"end": 20.8
+},
+{
+"text": "!",
+"start": 21.04,
+"end": 21.093
+},
+{
+"text": "On",
+"start": 21.147,
+"end": 21.2
+},
+{
+"text": "réessaie,",
+"start": 21.28,
+"end": 21.893
+},
+{
+"text": "sans",
+"start": 21.947,
+"end": 22
+},
+{
+"text": "pénalité.",
+"start": 22.04,
+"end": 22.72
+},
+{
+"text": "[excited]",
+"start": 22.733,
+"end": 22.787
+},
+{
+"text": "À",
+"start": 22.8,
+"end": 22.96
+},
+{
+"text": "chaque",
+"start": 23,
+"end": 23.2
+},
+{
+"text": "bonne",
+"start": 23.24,
+"end": 23.36
+},
+{
+"text": "réponse,",
+"start": 23.44,
+"end": 23.92
+},
+{
+"text": "je",
+"start": 24.04,
+"end": 24.16
+},
+{
+"text": "saute",
+"start": 24.24,
+"end": 24.48
+},
+{
+"text": "de",
+"start": 24.56,
+"end": 24.64
+},
+{
+"text": "joie",
+"start": 24.68,
+"end": 24.8
+},
+{
+"text": "!",
+"start": 25.04,
+"end": 25.067
+},
+{
+"text": "Et",
+"start": 25.093,
+"end": 25.12
+},
+{
+"text": "avec",
+"start": 25.2,
+"end": 25.36
+},
+{
+"text": "ses",
+"start": 25.44,
+"end": 25.52
+},
+{
+"text": "étoiles,",
+"start": 25.6,
+"end": 26.04
+},
+{
+"text": "votre",
+"start": 26.08,
+"end": 26.24
+},
+{
+"text": "enfant",
+"start": 26.32,
+"end": 26.56
+},
+{
+"text": "m'offre",
+"start": 26.64,
+"end": 26.88
+},
+{
+"text": "des",
+"start": 26.96,
+"end": 27.04
+},
+{
+"text": "cadeaux.",
+"start": 27.12,
+"end": 27.52
+},
+{
+"text": "[warmly]",
+"start": 27.543,
+"end": 27.634
+},
+{
+"text": "Et",
+"start": 27.657,
+"end": 27.68
+},
+{
+"text": "vous",
+"start": 27.76,
+"end": 27.84
+},
+{
+"text": "gardez",
+"start": 27.92,
+"end": 28.08
+},
+{
+"text": "la",
+"start": 28.16,
+"end": 28.24
+},
+{
+"text": "main",
+"start": 28.32,
+"end": 28.4
+},
+{
+"text": ":",
+"start": 28.64,
+"end": 28.693
+},
+{
+"text": "un",
+"start": 28.747,
+"end": 28.8
+},
+{
+"text": "temps",
+"start": 28.84,
+"end": 28.88
+},
+{
+"text": "d'écran",
+"start": 28.96,
+"end": 29.2
+},
+{
+"text": "limité,",
+"start": 29.28,
+"end": 29.92
+},
+{
+"text": "les",
+"start": 30,
+"end": 30.08
+},
+{
+"text": "progrès",
+"start": 30.16,
+"end": 30.48
+},
+{
+"text": "bien",
+"start": 30.52,
+"end": 30.64
+},
+{
+"text": "visibles,",
+"start": 30.72,
+"end": 31.36
+},
+{
+"text": "zéro",
+"start": 31.44,
+"end": 31.6
+},
+{
+"text": "pub,",
+"start": 31.68,
+"end": 32.08
+},
+{
+"text": "et",
+"start": 32.2,
+"end": 32.32
+},
+{
+"text": "aucune",
+"start": 32.44,
+"end": 32.72
+},
+{
+"text": "donnée",
+"start": 32.8,
+"end": 32.96
+},
+{
+"text": "collectée.",
+"start": 33.12,
+"end": 33.68
+},
+{
+"text": "[excited]",
+"start": 33.703,
+"end": 33.794
+},
+{
+"text": "Petits",
+"start": 33.817,
+"end": 33.92
+},
+{
+"text": "Savants",
+"start": 34,
+"end": 34.24
+},
+{
+"text": ":",
+"start": 34.48,
+"end": 34.52
+},
+{
+"text": "151",
+"start": 34.56,
+"end": 34.64
+},
+{
+"text": "leçons,",
+"start": 34.72,
+"end": 35.76
+},
+{
+"text": "de",
+"start": 35.84,
+"end": 35.92
+},
+{
+"text": "2",
+"start": 36,
+"end": 36.08
+},
+{
+"text": "à",
+"start": 36.12,
+"end": 36.16
+},
+{
+"text": "9",
+"start": 36.24,
+"end": 36.4
+},
+{
+"text": "ans,",
+"start": 36.44,
+"end": 36.64
+},
+{
+"text": "et",
+"start": 36.72,
+"end": 36.8
+},
+{
+"text": "c'est",
+"start": 36.853,
+"end": 36.96
+},
+{
+"text": "gratuit",
+"start": 37.04,
+"end": 37.44
+},
+{
+"text": "pour",
+"start": 37.52,
+"end": 37.6
+},
+{
+"text": "commencer.",
+"start": 37.64,
+"end": 38.24
+},
+{
+"text": "Disponible",
+"start": 38.32,
+"end": 38.8
+},
+{
+"text": "sur",
+"start": 38.88,
+"end": 38.96
+},
+{
+"text": "Google",
+"start": 39.04,
+"end": 39.28
+},
+{
+"text": "Play,",
+"start": 39.36,
+"end": 39.68
+},
+{
+"text": "pour",
+"start": 39.76,
+"end": 39.84
+},
+{
+"text": "Android",
+"start": 40.04,
+"end": 40.24
+},
+{
+"text": "TV",
+"start": 40.32,
+"end": 40.56
+},
+{
+"text": "!",
+"start": 40.64,
+"end": 40.8
+}
+]

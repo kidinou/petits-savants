@@ -24,9 +24,27 @@ function makeWarp(src, dst) {
     return b0 + (t - a0) * (b1 - b0) / (a1 - a0);
   };
 }
-const WARP = makeWarp(VOICES.fr.groups, VO.groups);
+// Another cut of the film (VO.map): the timeline stays in French-voice seconds, and each frame shows the
+// master time that VO.map gives for the voice time. FILM(t) is that master time, on the film's clock.
+const SEGS = VO.map;
+function filmAt(vt) {
+  if (!SEGS) return vt;
+  const s = SEGS.find((s, i) => i === SEGS.length - 1 || vt < s[s.length - 1][0]);
+  if (vt <= s[0][0]) return s[0][1] - (s[0][0] - vt);
+  if (vt >= s[s.length - 1][0]) return s[s.length - 1][1] + vt - s[s.length - 1][0];
+  let i = 1; while (s[i][0] < vt) i++;
+  const [a0, b0] = s[i - 1], [a1, b1] = s[i];
+  return b0 + (vt - a0) * (b1 - b0) / (a1 - a0);
+}
+function voiceAt(m) {          // the inverse, for the length of the film
+  for (const s of SEGS) for (let i = 1; i < s.length; i++) if (s[i - 1][1] <= m && m <= s[i][1])
+    return s[i - 1][0] + (m - s[i - 1][1]) * (s[i][0] - s[i - 1][0]) / (s[i][1] - s[i - 1][1]);
+  const s = SEGS[SEGS.length - 1]; return s[s.length - 1][0] + m - s[s.length - 1][1];
+}
+const FILM = (t) => filmAt(t - OFF) + OFF;
+const WARP = SEGS ? (t) => t : makeWarp(VOICES.fr.groups, VO.groups);
 const V = (frenchVoiceSeconds) => WARP(frenchVoiceSeconds) + OFF;
-const DURATION = Math.round(V(46.65) * 10) / 10;
+const DURATION = Math.round((SEGS ? voiceAt(46.65) + OFF : V(46.65)) * 10) / 10;
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -221,7 +239,7 @@ gsap.set('.dots u', { scaleX: 0 });
 
 // ---- scene 1 · the hook (voice 0 → 4.9)
 // the first frame is a cover that says it at once: school, on the TV. It leaves when "Psst, parents!" ends.
-const coverOut = VO.groups[0][VO.groups[0].length - 1][2] + OFF;
+const coverOut = FILM(VO.groups[0][VO.groups[0].length - 1][2] + OFF);
 tl.to('#ctitle', { y: -260, autoAlpha: 0, duration: .32, ease: 'power2.in' }, coverOut - .1);
 tl.to('#ctv, #cstamp', { y: 420, scale: .6, autoAlpha: 0, duration: .34, ease: 'power2.in' }, coverOut - .1);
 tl.to('#ctv', { scaleY: .02, duration: .12, ease: 'power2.in' }, coverOut + .1);
@@ -235,7 +253,7 @@ tl.to(P.papaF.s, { look: -6, brow: -1, duration: .2 }, V(0.5)); hop(P.papaF.s, V
 tl.set(P.papaF.s, { mouth: 2 }, V(0.55)); tl.set(P.papaF.s, { mouth: 0 }, V(1.5));
 tl.to(P.papaF.s, { head: -5, duration: .3 }, V(0.6));
 // the hook is the 2nd and 3rd captions: one word of the title per spoken word
-const hookWords = $$('#hook span'), hookAt = [...VO.groups[1], ...VO.groups[2]].map(w => w[1] + OFF);
+const hookWords = $$('#hook span'), hookAt = [...VO.groups[1], ...VO.groups[2]].map(w => FILM(w[1] + OFF));
 if (hookWords.length !== hookAt.length) throw new Error('the hook needs one <span> per word of captions 2 and 3');
 hookWords.forEach((w, i) => tl.fromTo(w, { autoAlpha: 0, y: 34, scale: .7 }, { autoAlpha: 1, y: 0, scale: 1, duration: .3, ease: 'back.out(2.2)' }, hookAt[i] - .06));
 tl.fromTo('#under', { scaleX: 0 }, { scaleX: 1, duration: .45, ease: 'power3.out' }, V(4.35));
@@ -399,8 +417,8 @@ function applyPerson(p, t) {
   const m = Math.round(s.mouth); p.m.forEach((el, i) => el.setAttribute('visibility', i === m ? 'visible' : 'hidden'));
 }
 
-function tick(t) {
-  const vt = t - OFF;
+function tick(t, ft) {
+  const vt = t - OFF, fvt = ft - OFF;     // voice time (captions, lips) and film time (the timeline's effects)
 
   // captions in the speech bubble
   let gi = -1;
@@ -450,7 +468,7 @@ function tick(t) {
   for (let i = 1; i <= 4; i++) $('#rb' + i + ' u').style.opacity = S.rb[i];
 
   // scanning line, then the letter traced with the finger
-  $('#cam .line').style.transform = `translateY(${118 * (1 - Math.cos((vt - 23.3) * 5.2))}px)`;
+  $('#cam .line').style.transform = `translateY(${118 * (1 - Math.cos((fvt - 23.3) * 5.2))}px)`;
   const off = 462 * (1 - S.trace);
   $('#tvstroke').setAttribute('stroke-dashoffset', off); $('#phstroke').setAttribute('stroke-dashoffset', off);
   const d = 462 * S.trace, px = d < 287 ? 990 : 990 + (d - 287), py = d < 287 ? 345 + d : 632;
@@ -460,7 +478,7 @@ function tick(t) {
   // confetti
   for (const c of confetti) {
     let lt = -1;
-    for (const c0 of [S.conf1, S.conf2]) if (c0 >= 0 && t >= c0 + c.delay && t < c0 + c.delay + 3.4) lt = t - c0 - c.delay;
+    for (const c0 of [S.conf1, S.conf2]) if (c0 >= 0 && ft >= c0 + c.delay && ft < c0 + c.delay + 3.4) lt = ft - c0 - c.delay;
     if (lt < 0) { c.el.style.opacity = 0; continue; }
     const y = -60 + c.vy * lt + 120 * lt * lt;
     c.el.style.opacity = y > 2000 ? 0 : 1;
@@ -470,7 +488,7 @@ function tick(t) {
 
 window.DURATION = DURATION;
 window.FPS = 30;
-window.renderAt = (t) => { tl.seek(t, false); tick(t); };
+window.renderAt = (t) => { const ft = FILM(t); tl.seek(ft, false); tick(t, ft); };
 // the yellow line goes under the highlighted words of the hook's last line
 function placeUnder() {
   const hook = $('#hook'), hl = $$('#hook .hl');

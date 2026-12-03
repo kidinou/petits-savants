@@ -26,12 +26,30 @@ const STRINGS = {
     // layout tweaks for the longer English lines
     css: '#hook { top: 318px; font-size: 84px; } #ec3 { left: 540px !important; translate: -50% 0; }',
   },
+  // other cuts of the French film (see VARIANTS in build_data.py)
+  'fr-ecrans': {
+    title: 'Petits Savants · vidéo TikTok · écrans',
+    cover: 'La télé<br><span class="hl">qui fait l\'école</span> <span class="emo">📺</span>',
+    hook: '<span>Votre</span> <span>enfant</span> <span>adore</span><br><span>la</span> <span>télé&nbsp;?</span><br>'
+        + '<span>Et</span> <span>si</span> <span>elle</span> <span>lui</span><br>'
+        + '<span class="hl">apprenait</span> <span class="hl">à</span> <span class="hl">lire&nbsp;?</span>',
+    cta: 'Disponible sur Google Play', android: 'Pour Android TV',
+    css: '#hook { top: 300px; font-size: 88px; } .floaty { translate: 0 56px; }',
+  },
+  'fr-ardoise': {
+    title: 'Petits Savants · vidéo TikTok · ardoise',
+    stamp: 'On y apprend à écrire <span class="emo">✏️</span>',
+    hook: '<span>Et</span> <span>si</span> <span>votre</span> <span>enfant</span><br><span>apprenait</span> <span>à</span> <span>écrire…</span><br>'
+        + '<span class="hl">avec</span> <span class="hl">la</span> <span class="hl">télé&nbsp;?</span>',
+    cta: 'Disponible sur Google Play', android: 'Pour Android TV',
+    css: '#hook { font-size: 98px; } #cstamp .emo { font-size: 40px; }',
+  },
 };
 
 {
   const s = STRINGS[window.LANG];
   if (s) {
-    document.documentElement.lang = window.LANG;
+    document.documentElement.lang = window.LANG.split('-')[0];
     document.title = s.title;
     if (s.css) document.head.insertAdjacentHTML('beforeend', `<style>${s.css}</style>`);
     for (const el of document.querySelectorAll('[data-t]')) {

@@ -32,7 +32,7 @@ if (process.argv[2] === '--worker') {
   await probe.goto(url); await probe.evaluate(() => window.ready);
   const duration = await probe.evaluate(() => window.DURATION); await browser.close();
   const total = Math.round(duration * FPS), N = Number(process.env.WORKERS || 4);
-  const suffix = LANG === 'fr' ? '' : '-' + LANG, noMusic = { fr: 'sans-musique', en: 'no-music' }[LANG] || 'no-music';
+  const suffix = LANG === 'fr' ? '' : '-' + LANG, noMusic = LANG.split('-')[0] === 'fr' ? 'sans-musique' : 'no-music';
   rmSync(frames, { recursive: true, force: true }); mkdirSync(frames, { recursive: true });
   const t0 = Date.now();
   await Promise.all(Array.from({ length: N }, (_, k) => new Promise((res, rej) => {

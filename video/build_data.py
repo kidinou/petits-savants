@@ -80,10 +80,79 @@ CAPTIONS_EN = [
  "Petits Savants:", "151 lessons,", "for ages 2 to 9,", "and free to start.", "Now on Google Play, for Android TV!",
 ]
 
+# Other cuts of the film: a new voice, laid over parts of the French film (the "master").
+# Each caption names the master caption it stands for: its start and end land on that caption's, and
+# its words on that caption's words when it has as many. A cut ends the film's segment at master time
+# `out` and picks it up again at master time `in`, between the two captions it sits between.
+FR_END = ["Petits Savants :", 30], ["151 leçons,", 31], ["de 2 à 9 ans,", 32], ["et c'est gratuit pour commencer.", 33], \
+         ["Disponible sur Google Play, pour Android TV !", 34]
+VARIANTS = {
+    "fr-ecrans": {
+        "captions": [
+            ["Psst, les parents !", 0], ["Votre enfant adore la télé ?", 1], ["Et si elle lui apprenait à lire ?", 2],
+            ["Avec Petits Savants,", 3], ["chaque minute d'écran compte !", 4],
+            ["L'appli qui suit le programme", 5], ["de l'école,", 6], ["de la toute petite section", 7], ["au CE2.", 8],
+            ["D'abord, une vraie leçon :", 9], ["en images, et lue à voix haute.", 10], ["Ensuite, 5 exercices.", 11],
+            ["On répond avec la télécommande :", 12], ["1, 2, 3 ou 4 !", 13],
+            ["Une erreur ? Presque !", 14], ["On réessaie, sans pénalité.", 15],
+            ["À chaque bonne réponse,", 21], ["je saute de joie !", 22], ["Et avec ses étoiles,", 23], ["votre enfant m'offre des cadeaux.", 24],
+            ["Et vous gardez la main :", 25], ["un temps d'écran limité,", 26], ["les progrès bien visibles,", 27], ["zéro pub,", 28],
+            ["et aucune donnée collectée.", 29], *FR_END],
+        "cuts": {16: (22.85, 28.38)},       # before caption 16: no slate on the phone
+    },
+    "fr-ardoise": {
+        "captions": [
+            ["Psst, les parents !", 0], ["Et si votre enfant", 1], ["apprenait à écrire… avec la télé ?", 2],
+            ["Moi, c'est le renard", 3], ["de Petits Savants !", 4],
+            ["L'appli qui suit le programme", 5], ["de l'école,", 6], ["de la toute petite section", 7], ["au CE2.", 8],
+            ["Et pour écrire ?", 16], ["On scanne le QR code,", 17], ["et hop !", 18], ["Le téléphone devient une ardoise.", 19],
+            ["Rien à installer.", 20], ["À chaque bonne réponse,", 21], ["je saute de joie !", 22],
+            ["Côté parents :", 25], ["un temps d'écran limité,", 26], ["les progrès bien visibles,", 27], ["zéro pub,", 28],
+            ["et aucune donnée collectée.", 29], *FR_END],
+        "cuts": {9: (11.0, 23.18), 16: (30.55, 33.1)},   # no lesson and exercises, no gifts
+    },
+}
+
+def film_map(groups, master, captions, cuts):
+    """Segments of [voice seconds, master seconds] points, one segment per stretch of film between cuts."""
+    segs, cur = [], [(0.0, 0.0)]
+    lo, hi = 0.0, float("inf")
+    for k, (g, (_, m)) in enumerate(zip(groups, captions)):
+        if k in cuts:
+            out, inn = cuts[k]
+            v = max(groups[k - 1][-1][2], g[0][1] - 0.15)
+            segs.append((cur, lo, out)); cur, lo = [(v, inn)], inn
+            cur_out = None
+        src = master[m]
+        pts = [(w[1], x[1]) for w, x in zip(g, src)] if len(g) == len(src) else [(g[0][1], src[0][1])]
+        pts.append((g[-1][2], src[-1][2]))
+        cur += pts
+    segs.append((cur, lo, hi))
+    result = []
+    for i, (pts, lo, hi) in enumerate(segs):
+        if i + 1 < len(segs):
+            pts = pts + [(segs[i + 1][0][0][0], hi)]
+        pts = sorted(p for p in pts if lo <= p[1] <= hi)
+        clean = [pts[0]]
+        for p in pts[1:]:
+            if p[0] > clean[-1][0] and p[1] > clean[-1][1]:
+                clean.append(p)
+        result.append([[round(a, 3), round(b, 3)] for a, b in clean])
+    return result
+
+def master_to_voice(segs, m):
+    """The voice time at which the film shows master time m, or None when m was cut."""
+    for i, s in enumerate(segs):
+        if i == 0 and m <= s[0][1]: return s[0][0] - (s[0][1] - m)
+        if i == len(segs) - 1 and m >= s[-1][1]: return s[-1][0] + m - s[-1][1]
+        for (a0, b0), (a1, b1) in zip(s, s[1:]):
+            if b0 <= m <= b1: return a0 + (m - b0) * (a1 - a0) / (b1 - b0)
+    return None
+
 # What the voice was given in IPA, written back as it is spelled on screen.
 RESPELL = {"/pəti": "Petits", "savɑ̃/": "Savants"}
 
-def words_from_alignment(path):
+def words_from_alignment(path, french=False):
     """ElevenLabs words → [text, start, end], without the audio tags, punctuation glued to its word."""
     out = []
     for w in json.loads(path.read_text()):
@@ -93,7 +162,7 @@ def words_from_alignment(path):
         for k, v in RESPELL.items():
             t = t.replace(k, v)
         if all(not c.isalnum() for c in t) and out:
-            out[-1][0] += t; out[-1][2] = w["end"]
+            out[-1][0] += (" " if french and t in "!?:;" else "") + t; out[-1][2] = w["end"]
         else:
             out.append([t, w["start"], w["end"]])
     return out
@@ -121,21 +190,28 @@ def envelope(VOICE, rate=60):
 
 def main():
     lang = sys.argv[1] if len(sys.argv) > 1 else "fr"
-    VOICE = VOICES[lang]
+    VOICE = VOICES.get(lang, HERE / "audio" / f"voice-{lang}.mp3")
+    extra = {}
     if lang == "fr":
         groups = caption_groups(WORDS_FR, CAPTIONS_FR)
+    elif lang in VARIANTS:
+        v = VARIANTS[lang]
+        groups = caption_groups(words_from_alignment(HERE / "audio" / f"words-{lang}.json", french=lang.startswith("fr")), [c for c, _ in v["captions"]])
+        extra["map"] = film_map(groups, caption_groups(WORDS_FR, CAPTIONS_FR), v["captions"], v["cuts"])
     else:
         groups = caption_groups(words_from_alignment(HERE / "audio" / f"words-{lang}.json"), CAPTIONS_EN)
-    assert len(groups) == len(CAPTIONS_FR), "every language needs the same captions as the French one"
+        assert len(groups) == len(CAPTIONS_FR), "every language needs the same captions as the French one"
     env, rate = envelope(VOICE)
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(VOICE)],
                                capture_output=True, text=True, check=True).stdout)
     out = HERE / "js" / f"data-{lang}.js"
-    out.write_text(f"// Generated by build_data.py — do not edit.\n(window.VOICES = window.VOICES || {{}}).{lang} = " + json.dumps(
-        {"duration": round(dur, 3), "groups": groups, "envRate": rate, "env": env}, ensure_ascii=False) + ";\n")
+    out.write_text(f"// Generated by build_data.py — do not edit.\n(window.VOICES = window.VOICES || {{}})['{lang}'] = " + json.dumps(
+        {"duration": round(dur, 3), "groups": groups, "envRate": rate, "env": env, **extra}, ensure_ascii=False) + ";\n")
     for g in groups:
         print(f"{g[0][1]:6.2f}  {' '.join(w[0] for w in g)}")
     print("voice", dur, "s;", len(env), "envelope samples")
+    for s in extra.get("map", []):
+        print("segment", s[0], "→", s[-1], f"({len(s)} points)")
 
 if __name__ == "__main__":
     sys.exit(main())

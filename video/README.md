@@ -1,16 +1,21 @@
-# Petits Savants · vidéo TikTok (9:16, 47 s)
+# Petits Savants · vidéos TikTok (9:16)
 
 An explainer for TikTok / Reels / Shorts: the fox presents the app, with the real screenshots on the TV
-and a family using it. Two languages, 1080 × 1920, 30 fps:
+and a family using it. 1080 × 1920, 30 fps. The first frame is a cover that says it at once: school, on the TV.
 
 - French: `out/petits-savants-tiktok.mp4` (47 s)
 - English: `out/petits-savants-tiktok-en.mp4` (47.5 s). The app follows the French curriculum and is available
   in English; the video ends on Google Play for Android TV.
+- Other cuts of the French film, each with its own voice, hook and cover:
+  - `out/petits-savants-tiktok-fr-ecrans.mp4` (42.8 s): "Votre enfant adore la télé ? Et si elle lui apprenait à
+    lire ?", screen time that counts; no phone slate.
+  - `out/petits-savants-tiktok-fr-ardoise.mp4` (33.6 s): "Et si votre enfant apprenait à écrire… avec la télé ?",
+    the phone that becomes a slate; no lesson, exercises or gifts.
 
 - `index.html`, `js/` : the film, an HTML page drawn frame by frame (`window.renderAt(seconds)`).
   Open `index.html#play` (or `index.html?lang=en#play`) in a browser to watch it without sound;
   `#guides` shows the TikTok safe zones.
-- `js/strings.js` : the on-screen text in English (French is in `index.html`).
+- `js/strings.js` : the on-screen text in English and in the other cuts (French is in `index.html`).
 - `audio/voix.mp3`, `audio/voice-en.mp3` : the fox's voice, made with ElevenLabs (model `eleven_v4`;
   voices "Hugo – Punchy French Creator" and "Sheldon – Quirky, Clever, Enthusiastic").
   `audio/words-en.json` is the word alignment ElevenLabs returned for the English take.
@@ -21,13 +26,16 @@ and a family using it. Two languages, 1080 × 1920, 30 fps:
 Every animation cue in `js/main.js` is written in seconds of the French voice. Both voices are cut into the
 same 35 captions, so `V()` moves each cue onto the voice in use (between matching captions and words).
 
+The other cuts (`VARIANTS` in `build_data.py`) play the French film's timeline at another pace: each caption
+names the French caption it stands for, and cuts skip parts of the film. `build_data.py` turns that into
+`map` (voice seconds → film seconds) in `js/data-<cut>.js`; `main.js` shows the film time of each voice time,
+and `make_audio.py` places each sound effect where the film shows it (or drops it, when its part was cut).
+
 To rebuild:
 
 ```bash
 npm install
-python3 build_data.py fr && python3 build_data.py en
-python3 make_audio.py fr && python3 make_audio.py en
-node render.mjs fr && node render.mjs en
+for v in fr en fr-ecrans fr-ardoise; do python3 build_data.py $v && python3 make_audio.py $v && node render.mjs $v; done
 ```
 
 To change the text of a voice: generate a new voice file, then update its word timings and captions in
