@@ -1,0 +1,46 @@
+// Renders the film: node render.mjs  →  out/petits-savants-tiktok.mp4 (+ a version without music).
+// Frames are drawn one by one from window.renderAt(t), so the result does not depend on the machine's speed.
+import { createRequire } from 'node:module';
+import { spawn, execFileSync } from 'node:child_process';
+import { mkdirSync, rmSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const { chromium } = createRequire(import.meta.url)('playwright');
+const here = path.dirname(fileURLToPath(import.meta.url));
+const frames = path.join(here, 'out', 'frames');
+const FPS = 30;
+
+async function worker(from, to) {
+  const browser = await chromium.launch();
+  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+  page.on('pageerror', e => { console.error('[page error]', e.message); process.exit(1); });
+  await page.goto('file://' + path.join(here, 'index.html'));
+  await page.evaluate(() => window.ready);
+  for (let i = from; i < to; i++) {
+    await page.evaluate(t => window.renderAt(t), i / FPS);
+    await page.screenshot({ path: path.join(frames, String(i).padStart(5, '0') + '.png'), clip: { x: 0, y: 0, width: 1080, height: 1920 } });
+  }
+  await browser.close();
+}
+
+if (process.argv[2] === '--worker') {
+  await worker(Number(process.argv[3]), Number(process.argv[4]));
+} else {
+  const duration = 47.0, total = Math.round(duration * FPS), N = Number(process.env.WORKERS || 4);
+  rmSync(frames, { recursive: true, force: true }); mkdirSync(frames, { recursive: true });
+  const t0 = Date.now();
+  await Promise.all(Array.from({ length: N }, (_, k) => new Promise((res, rej) => {
+    const a = Math.floor(total * k / N), b = Math.floor(total * (k + 1) / N);
+    spawn(process.execPath, [fileURLToPath(import.meta.url), '--worker', a, b], { stdio: 'inherit' })
+      .on('exit', c => c ? rej(new Error('worker failed')) : res());
+  })));
+  console.log(`${total} frames in ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+  const encode = (audio, out) => execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(FPS), '-i', path.join(frames, '%05d.png'), '-i', path.join(here, 'audio', audio),
+    '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'slow', '-crf', '17',
+    '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
+    '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-movflags', '+faststart', '-t', String(duration), path.join(here, 'out', out)], { stdio: 'inherit' });
+  encode('mix.wav', 'petits-savants-tiktok.mp4');
+  encode('mix-sans-musique.wav', 'petits-savants-tiktok-sans-musique.mp4');
+  if (!process.env.KEEP_FRAMES) rmSync(frames, { recursive: true, force: true });
+  console.log('done');
+}

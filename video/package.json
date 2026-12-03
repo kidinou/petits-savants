@@ -1,0 +1,11 @@
+{
+  "name": "petits-savants-video",
+  "private": true,
+  "description": "The Petits Savants TikTok explainer",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "gsap": "^3.12.5"
+  }
+}
