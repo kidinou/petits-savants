@@ -68,20 +68,20 @@ CAPTIONS_FR = [
 ]
 
 CAPTIONS_EN = [
- "Psst, parents!", "What if your living-room TV", "became… a little French school?",
+ "Psst, parents!", "What if your living-room TV", "became… a little school?",
  "Hi, I'm the fox", "from Petits Savants!", "The app that follows", "the French school curriculum,",
  "from nursery school", "to age 9.",
  "First, a real lesson:", "in pictures, and read aloud.", "Then, 5 exercises.",
  "You answer with the remote:", "1, 2, 3 or 4!",
- "A mistake? Presque!", "Almost! Try again, no penalty.",
+ "A mistake? Almost!", "Try again, no penalty.",
  "And for handwriting?", "Scan the QR code,", "and voilà!", "The phone becomes a slate.", "Nothing to install.",
  "With every right answer,", "I jump for joy!", "And with their stars,", "your child buys me gifts.",
  "For parents:", "screen time limits,", "clear progress,", "zero ads,", "and no data collected.",
- "Petits Savants:", "151 lessons,", "all in French,", "and free to start.", "Now on Google Play, for Android TV!",
+ "Petits Savants:", "151 lessons,", "for ages 2 to 9,", "and free to start.", "Now on Google Play, for Android TV!",
 ]
 
 # What the voice was given in IPA, written back as it is spelled on screen.
-RESPELL = {"/pəti": "Petits", "savɑ̃/": "Savants", "/pʁɛsk/": "Presque"}
+RESPELL = {"/pəti": "Petits", "savɑ̃/": "Savants"}
 
 def words_from_alignment(path):
     """ElevenLabs words → [text, start, end], without the audio tags, punctuation glued to its word."""

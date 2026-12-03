@@ -1,6 +1,6 @@
 // On-screen text per language. French is what index.html holds; other languages replace the
 // elements marked data-t="key". Pick the language with ?lang=en in the page address.
-// The app's own screens (screenshots, the phone slate, the "Presque !" toast) stay in French: the app is in French.
+// The app's own screens (the screenshots, the phone slate) are the French version of the app.
 
 window.LANG = new URLSearchParams(location.search).get('lang') || 'fr';
 
@@ -9,7 +9,7 @@ const STRINGS = {
     title: 'Petits Savants · TikTok video',
     kicker: 'Parents of kids aged 2 to 9',
     hook: '<span>What</span> <span>if</span> <span>your</span><br><span>living&#8209;room</span> <span>TV</span><br>'
-        + '<span>became…</span> <span class="hl">a</span> <span class="hl">little</span><br><span class="hl">French</span> <span class="hl">school?</span>',
+        + '<span>became…</span><br><span class="hl">a</span> <span class="hl">little</span> <span class="hl">school?</span>',
     prog: 'The French<br>curriculum',
     lesson: 'The lesson',
     lessonSub: 'In pictures, read aloud',
@@ -17,7 +17,8 @@ const STRINGS = {
     noinstall: 'Nothing to install',
     f1: 'Screen time<br>limits', f2: 'Clear<br>progress', f3: 'Zero<br>ads', f4: 'No data<br>collected',
     etag: 'School at home, on the TV',
-    ec1: '151 lessons', ec2: 'All in French', ec2Emoji: '🇫🇷', ec3: 'Free to start',
+    ec1: '151 lessons', ec2: 'Ages 2 to 9', ec3: 'Free to start',
+    toast: 'Almost!',
     cta: 'Get it on Google Play',
     android: 'For Android TV',
     // layout tweaks for the longer English lines

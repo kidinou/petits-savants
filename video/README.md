@@ -4,8 +4,8 @@ An explainer for TikTok / Reels / Shorts: the fox presents the app, with the rea
 and a family using it. Two languages, 1080 × 1920, 30 fps:
 
 - French: `out/petits-savants-tiktok.mp4` (47 s)
-- English: `out/petits-savants-tiktok-en.mp4` (47.9 s). It says the app is in French and follows the French
-  curriculum, as the English site does, and ends on Google Play for Android TV.
+- English: `out/petits-savants-tiktok-en.mp4` (47.5 s). The app follows the French curriculum and is available
+  in English; the video ends on Google Play for Android TV.
 
 - `index.html`, `js/` : the film, an HTML page drawn frame by frame (`window.renderAt(seconds)`).
   Open `index.html#play` (or `index.html?lang=en#play`) in a browser to watch it without sound;
