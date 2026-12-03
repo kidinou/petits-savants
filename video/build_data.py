@@ -46,11 +46,11 @@ WORDS_FR = [
  ["les",35.4,35.44],["progrès",35.52,35.92],["bien",35.96,36.08],["visibles,",36.16,36.8],
  ["zéro",36.88,37.04],["pub,",37.12,37.52],
  ["et",37.64,37.76],["aucune",37.88,38.16],["donnée",38.24,38.4],["collectée.",38.48,39.12],
- ["Petits",39.257,39.36],["Savants :",39.44,39.75],
- ["151",40.0,40.85],["leçons,",40.88,41.2],
- ["de",41.32,41.44],["2",41.48,41.56],["à",41.6,41.68],["9",41.72,41.84],["ans,",41.92,42.16],
- ["et",42.2,42.24],["c'est",42.293,42.4],["gratuit",42.48,42.88],["pour",42.96,43.04],["commencer.",43.12,43.68],
- ["Bientôt",43.72,44.08],["sur",44.16,44.24],["Google",44.32,44.56],["Play !",44.64,44.95],
+ ["Petits",39.21,39.45], ["Savants :",39.53,40.13], ["151",40.17,40.33], ["leçons,",40.41,41.423], ["de",41.477,41.53],
+ ["2",41.61,41.69], ["à",41.73,41.77], ["9",41.85,41.93], ["ans,",42.01,42.303], ["et",42.357,42.41],
+ ["c'est",42.463,42.57], ["gratuit",42.65,43.05], ["pour",43.13,43.21], ["commencer.",43.25,43.85], ["Disponible",43.93,44.41],
+ ["sur",44.49,44.65], ["Google",44.77,44.89], ["Play,",44.97,45.37], ["pour",45.45,45.53], ["Android",45.61,46.01],
+ ["TV !",46.05,46.65],
 ]
 
 # Caption groups: the text of each speech bubble, in order (must add up to WORDS).
@@ -64,7 +64,7 @@ CAPTIONS_FR = [
  "Et pour écrire ?", "On scanne le QR code,", "et hop !", "Le téléphone devient une ardoise.", "Rien à installer.",
  "À chaque bonne réponse,", "je saute de joie !", "Et avec ses étoiles,", "votre enfant m'offre des cadeaux.",
  "Côté parents :", "un temps d'écran limité,", "les progrès bien visibles,", "zéro pub,", "et aucune donnée collectée.",
- "Petits Savants :", "151 leçons,", "de 2 à 9 ans,", "et c'est gratuit pour commencer.", "Bientôt sur Google Play !",
+ "Petits Savants :", "151 leçons,", "de 2 à 9 ans,", "et c'est gratuit pour commencer.", "Disponible sur Google Play, pour Android TV !",
 ]
 
 CAPTIONS_EN = [

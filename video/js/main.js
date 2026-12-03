@@ -44,7 +44,8 @@ function voiceAt(m) {          // the inverse, for the length of the film
 const FILM = (t) => filmAt(t - OFF) + OFF;
 const WARP = SEGS ? (t) => t : makeWarp(VOICES.fr.groups, VO.groups);
 const V = (frenchVoiceSeconds) => WARP(frenchVoiceSeconds) + OFF;
-const DURATION = Math.round((SEGS ? voiceAt(46.65) + OFF : V(46.65)) * 10) / 10;
+const END = 47.9;                 // the film's last frame, in seconds of the French voice
+const DURATION = Math.round((SEGS ? voiceAt(END) + OFF : V(END)) * 10) / 10;
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -142,7 +143,7 @@ $('#ov').innerHTML = `
       <text x="278" y="582" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="36" fill="#4A5874">1</text>
       <text x="393" y="694" text-anchor="middle" font-family="Noto Color Emoji" font-size="128">⚽</text>
     </g>
-    <g id="crop1" clip-path="url(#cp1)"><image href="../img/3-exercice.png" width="1920" height="1080"/></g>
+    <g id="crop1" clip-path="url(#cp1)"><image href="${(STRINGS[LANG] && STRINGS[LANG].shots) || "../img/"}3-exercice.png" width="1920" height="1080"/></g>
     ${focus(2)}${focus(3)}${focus(4)}
     <g id="good">
       <rect x="${cardX(3) - 12}" y="508" width="354" height="284" rx="42" fill="rgba(34,164,71,.14)" stroke="#22A447" stroke-width="14"/>
@@ -374,9 +375,9 @@ pop('#eicon', V(39.28));
 tl.fromTo('#etitle span', { autoAlpha: 0, y: 60, scale: .5 }, { autoAlpha: 1, y: 0, scale: 1, duration: .34, ease: 'back.out(2.2)', stagger: .028 }, V(39.3));
 tl.fromTo('#etag', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: .35 }, V(39.75));
 gsap.set('.echip, #ecta, #eandroid', { autoAlpha: 0 });
-pop('#ec1', V(40.0)); pop('#ec2', V(41.3)); pop('#ec3', V(42.3));
-pop('#ecta', V(43.7)); pop('#eandroid', V(43.7) + .18); tl.set(S, { conf2: V(43.74) }, 0);
-for (let k = 0; k < 4; k++) pulse('#ecta', V(44.5) + k * .62, 1.05);
+pop('#ec1', V(40.0)); pop('#ec2', V(41.3)); pop('#ec3', V(42.5));
+pop('#ecta', V(43.95)); pop('#eandroid', V(43.95) + .18); tl.set(S, { conf2: V(43.99) }, 0);
+for (let k = 0; k < 4; k++) pulse('#ecta', V(44.75) + k * .62, 1.05);
 ['papaE', 'mamanE', 'leaE'].forEach((n, i) => { P[n].s.y = 620; tl.to(P[n].s, { y: 0, duration: .55, ease: 'back.out(1.4)' }, V(39.5) + i * .12); P[n].s.mouth = 2; });
 tl.fromTo('#end .sun', { y: 420 }, { y: 0, duration: .6, ease: 'back.out(1.2)' }, V(39.3));
 for (let k = 0; k < 9; k++) {
@@ -384,9 +385,9 @@ for (let k = 0; k < 9; k++) {
   tl.to(P.papaE.s, { aR: -158, fR: 24, duration: .25 }, t).to(P.papaE.s, { fR: -10, duration: .22, yoyo: true, repeat: 1, ease: 'sine.inOut' }, t + .25);
   tl.to(P.mamanE.s, { aL: 158, fL: -24, duration: .25 }, t + .1).to(P.mamanE.s, { fL: 10, duration: .22, yoyo: true, repeat: 1, ease: 'sine.inOut' }, t + .35);
 }
-cheer(P.leaE, V(40.2), 1.3); cheer(P.leaE, V(42.4), 1.1); cheer(P.leaE, V(43.8), 2.6);
-hop(F, V(40.02), 50, .34); hop(F, V(42.5), 50, .34); hop(F, V(43.74), 120, .5);
-wave(F, 'aR', V(44.0), 7, -150, -112);
+cheer(P.leaE, V(40.2), 1.3); cheer(P.leaE, V(42.4), 1.1); cheer(P.leaE, V(44.05), 2.6);
+hop(F, V(40.02), 50, .34); hop(F, V(42.5), 50, .34); hop(F, V(43.99), 120, .5);
+wave(F, 'aR', V(44.25), 7, -150, -112);
 
 // ---------------------------------------------------------------- per-frame work
 const fox = { all: $('#fox .f-all'), tail: $('#fox .f-tail'), aL: $('#fox .f-armL'), aR: $('#fox .f-armR'), head: $('#fox .f-head'),

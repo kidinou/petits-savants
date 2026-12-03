@@ -1,6 +1,6 @@
 // On-screen text per language. French is what index.html holds; other languages replace the
 // elements marked data-t="key". Pick the language with ?lang=en in the page address.
-// The app's own screens (the screenshots, the phone slate) are the French version of the app.
+// The app's screens are swapped for their English captures where `shots` says so.
 
 window.LANG = new URLSearchParams(location.search).get('lang') || 'fr';
 
@@ -23,6 +23,9 @@ const STRINGS = {
     toast: 'Almost!',
     cta: 'Get it on Google Play',
     android: 'For Android TV',
+    slate: 'Trace the letter “L”',
+    // the app's screens in English (img-en/, captured from the app with its texts in English)
+    shots: 'img-en/',
     // layout tweaks for the longer English lines
     css: '#hook { top: 318px; font-size: 84px; } #ec3 { left: 540px !important; translate: -50% 0; }',
   },
@@ -52,6 +55,7 @@ const STRINGS = {
     document.documentElement.lang = window.LANG.split('-')[0];
     document.title = s.title;
     if (s.css) document.head.insertAdjacentHTML('beforeend', `<style>${s.css}</style>`);
+    if (s.shots) for (const img of document.querySelectorAll('img[src^="../img/"]:not([src$="icon.png"])')) img.src = s.shots + img.getAttribute('src').slice(7);
     for (const el of document.querySelectorAll('[data-t]')) {
       const k = el.dataset.t;
       if (k in s) el.innerHTML = s[k];

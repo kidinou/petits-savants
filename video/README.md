@@ -3,13 +3,14 @@
 An explainer for TikTok / Reels / Shorts: the fox presents the app, with the real screenshots on the TV
 and a family using it. 1080 × 1920, 30 fps. The first frame is a cover that says it at once: school, on the TV.
 
-- French: `out/petits-savants-tiktok.mp4` (47 s)
-- English: `out/petits-savants-tiktok-en.mp4` (47.5 s). The app follows the French curriculum and is available
-  in English; the video ends on Google Play for Android TV.
+- French: `out/petits-savants-tiktok.mp4` (48.3 s), ending on « Disponible sur Google Play, pour Android TV ! »
+- English: `out/petits-savants-tiktok-en.mp4` (47 s). The app follows the French curriculum and is available
+  in English; the TV shows the app's screens in English (`img-en/`, made by `capture-en.mjs`: the app run with its
+  texts through `screens-en.json`), and the video ends on Google Play for Android TV.
 - Other cuts of the French film, each with its own voice, hook and cover:
-  - `out/petits-savants-tiktok-fr-ecrans.mp4` (42.8 s): "Votre enfant adore la télé ? Et si elle lui apprenait à
+  - `out/petits-savants-tiktok-fr-ecrans.mp4` (42.4 s): "Votre enfant adore la télé ? Et si elle lui apprenait à
     lire ?", screen time that counts; no phone slate.
-  - `out/petits-savants-tiktok-fr-ardoise.mp4` (33.6 s): "Et si votre enfant apprenait à écrire… avec la télé ?",
+  - `out/petits-savants-tiktok-fr-ardoise.mp4` (33.1 s): "Et si votre enfant apprenait à écrire… avec la télé ?",
     the phone that becomes a slate; no lesson, exercises or gifts.
 
 - `index.html`, `js/` : the film, an HTML page drawn frame by frame (`window.renderAt(seconds)`).

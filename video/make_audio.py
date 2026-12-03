@@ -21,7 +21,7 @@ NO_MUSIC = "sans-musique" if LANG.split("-")[0] == "fr" else "no-music"
 
 def load_data(lang):
     s = (HERE / "js" / f"data-{lang}.js").read_text()
-    key = " = "
+    key = "] = "
     return json.loads(s[s.index(key) + len(key):s.rindex("}") + 1])
 def load_groups(lang): return load_data(lang)["groups"]
 
@@ -58,7 +58,8 @@ if "map" in DATA:
 else:
     WARP = make_warp(load_groups("fr"), DATA["groups"])
     V = lambda t: WARP(t) + OFF
-DUR = math.floor(V(46.65) * 10 + 0.5) / 10
+END = 47.9          # same as END in js/main.js
+DUR = math.floor(V(END) * 10 + 0.5) / 10
 rnd = np.random.default_rng(7)
 
 def buf(): return np.zeros((int(DUR * SR) + SR, 2), dtype=np.float64)
@@ -149,9 +150,9 @@ def make_sfx():
     for i, t in enumerate([34.0, 35.38, 36.86, 37.66]):
         P(V(t), .3, .2 if i % 2 else -.2); put(b, marimba(midi([76, 79, 81, 84][i]), .5), V(t) + .03, .13)
     W(V(39.3), .26)
-    P(V(39.28)); P(V(40.0), .28, -.2); P(V(41.3), .28, .2); P(V(42.3), .28)
-    put(b, arp([72, 76, 79, 84, 88, 91, 96], .055, 1.6), V(43.7), .14)          # the call to action
-    put(b, noise_swept(.8, 3000, 7000, 5000), V(43.74), .07)
+    P(V(39.28)); P(V(40.0), .28, -.2); P(V(41.3), .28, .2); P(V(42.5), .28)
+    put(b, arp([72, 76, 79, 84, 88, 91, 96], .055, 1.6), V(43.95), .14)          # the call to action
+    put(b, noise_swept(.8, 3000, 7000, 5000), V(43.99), .07)
     return b
 
 def make_music():
@@ -224,7 +225,7 @@ def main():
         f = (f"[0:a]adelay={int(OFF * 1000)}:all=1,aresample={SR},pan=stereo|c0=c0|c1=c0,volume={vgain:.2f}dB[v];"
              f"[1:a]volume=0.9[s];")
         if with_music:
-            f += (f"[2:a]volume='if(lt(t,{V(39.05):.2f}),0.34,if(lt(t,{V(45.05):.2f}),0.48,0.80))':eval=frame,aecho=0.8:0.5:60:0.18[m];"
+            f += (f"[2:a]volume='if(lt(t,{V(39.05):.2f}),0.34,if(lt(t,{V(46.6):.2f}),0.48,0.80))':eval=frame,aecho=0.8:0.5:60:0.18[m];"
                   "[v][s][m]amix=inputs=3:normalize=0:duration=longest[x];")
         else:
             f += "[v][s]amix=inputs=2:normalize=0:duration=longest[x];"
