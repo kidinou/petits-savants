@@ -695,4 +695,19 @@ window.renderAt = (t) => {
 window.ready = Promise.all([document.fonts.ready, ...loads]).then(() => {
   TEX.qr.redraw(); phoneTex.redraw(); window.renderAt(0); return true;
 });
+// the thumbnail: one frame with the title on it, no captions, inside TikTok's 3:4 grid crop
+function coverShot() {
+  resetRoom(); foxTo(room); screenMat.map = TEX.exo; screenGlowMat.opacity = 0.25; fox.hat.visible = true;
+  foxPose(fox, { x: 0.6, y: 3.2, z: -3.2, ry: -0.1, armL: 2.5, armR: 2.5, fwdL: 0.3, fwdR: 0.3, face: 'happy', legs: 0.5, spin: -0.12, tail: 0.4 });
+  pose(kid, { x: -5.2, z: 4.5, ry: Math.PI * 0.82, sit: true, face: 'wow', armL: 1.3, armR: 1.3, lean: -0.2 });
+  pose(sis, { x: 5.6, z: 4.8, ry: Math.PI * 1.2, sit: true, face: 'o', armL: 2.2, armR: 2.2, lean: -0.15 });
+  burst(sparkRoom, V3(0.6, 6, -4), 0.45, { n: 28, radius: 12, size: 1.3, seed: 4 });
+  setCam(V3(0, 7.2, 17), V3(0, 6.4, -4), 50);
+  renderer.render(room, camera);
+}
+window.thumb = (t) => {
+  window.renderAt(t); if (t < 0) coverShot();
+  $('#cap').innerHTML = ''; $('#vignette').style.opacity = 0; $('#flash').style.opacity = 0;
+  Object.assign($('#title').style, { opacity: 1, transform: 'none', top: '300px', fontSize: '122px' });
+};
 if (location.hash.includes('play')) window.ready.then(() => { const t0 = performance.now(); const loop = () => { window.renderAt(((performance.now() - t0) / 1000) % S.duration); requestAnimationFrame(loop); }; loop(); });

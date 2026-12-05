@@ -83,3 +83,35 @@ Petits Savants : 151 leçons du programme de l'école, de 2 à 9 ans. Zéro pub,
 Disponible sur Google Play, pour Android TV (lien en bio).
 
 #écriture #apprendreàécrire #maternelle #CP #parents #apprendreenjouant #androidtv #astuceparent
+
+## story-fr : l'histoire en 3D (« Dans cette ville… »)
+
+Miniature : `out/thumb-story-fr.png` (refaire avec `node story/thumbs.mjs`).
+
+**Titre :** Dans cette ville, l'école est DANS la télé 📺🦊
+
+**Description :**
+Dans cette ville, quand on allume la télé… un renard maître d'école en sort. 🦊🎓
+Il lit la leçon à voix haute, les enfants répondent à la télécommande, et le téléphone devient une ardoise pour écrire.
+Le soir, les parents voient les progrès. Pas de pub. Pas de données. Juste des enfants qui apprennent. ✨
+Cette ville existe : c'est votre salon. 😉
+Petits Savants : 151 leçons du programme de l'école, de la toute petite section au CE2 (2 à 9 ans), temps d'écran limité par vous.
+👉 Gratuit sur Google Play, pour Android TV (lien en bio)
+
+#danscetteville #histoire #animation3d #parents #maternelle #apprendreenjouant #écrans #androidtv #parentalité #école
+
+## story-en : the 3D story ("In this town…")
+
+Thumbnail: `out/thumb-story-en.png` (re-render with `node story/thumbs.mjs`).
+
+**Title:** In this town, school lives INSIDE the TV 📺🦊
+
+**Description:**
+In this town, when kids turn on the TV… a fox teacher jumps out. 🦊🎓
+He reads the lesson out loud, kids answer with the remote, and the phone turns into a slate for writing.
+At night, parents see the progress. No ads. No data. Just kids learning. ✨
+This town is real: it's your living room. 😉
+Petits Savants: 151 lessons for ages 2 to 9, with screen time limits you set.
+👉 Free on Google Play, for Android TV (link in bio)
+
+#inthistown #story #3danimation #parenting #preschool #learningthroughplay #screentime #androidtv #momlife #education

@@ -26,6 +26,9 @@ and a family using it. 1080 × 1920, 30 fps. The first frame is a cover that say
   `story/story_audio.py` (effects and music → `audio/mix-story-<lang>.wav`), `story/snap.mjs` (a contact sheet of one
   frame per shot). Voices: "Julien – voix acting dynamique" (French), "VALF – Child, Young, Playful" (English).
   Rebuild: `python3 story/story_data.py fr && python3 story/story_audio.py fr && node render.mjs story-fr`.
+  Thumbnails: `out/thumb-story-fr.png` and `out/thumb-story-en.png`, a staged shot of the fox leaping out of the TV,
+  made by `node story/thumbs.mjs` (or `node story/thumbs.mjs <lang> <seconds> <out.png>` for a frame of the film).
+  Titles and descriptions are in `PUBLICATION.md`.
 - Thumbnails: `out/thumb-<cut>.png` (1080 × 1920), to upload as each video's cover. Made by `node thumbs.mjs`
   (`index.html#thumb`): the opening cover, moved inside the 3:4 middle that TikTok shows in profile grids, with a
   Google Play badge.
