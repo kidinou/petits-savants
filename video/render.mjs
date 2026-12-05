@@ -10,10 +10,13 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const frames = path.join(here, 'out', 'frames');
 const FPS = 30;
 const LANG = process.argv[2] === '--worker' ? process.argv[5] : (process.argv[2] || 'fr');
-const url = 'file://' + path.join(here, 'index.html') + '?lang=' + LANG;
+// story-fr / story-en: the 3D story film (story/index.html), drawn with WebGL
+const STORY = LANG.startsWith('story-');
+const url = 'file://' + (STORY ? path.join(here, 'story', 'index.html') + '?lang=' + LANG.slice(6) : path.join(here, 'index.html') + '?lang=' + LANG);
+const LAUNCH = { args: ['--allow-file-access-from-files', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] };
 
 async function worker(from, to) {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(LAUNCH);
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   page.on('pageerror', e => { console.error('[page error]', e.message); process.exit(1); });
   await page.goto(url);
@@ -28,11 +31,11 @@ async function worker(from, to) {
 if (process.argv[2] === '--worker') {
   await worker(Number(process.argv[3]), Number(process.argv[4]));
 } else {
-  const browser = await chromium.launch(), probe = await browser.newPage();
+  const browser = await chromium.launch(LAUNCH), probe = await browser.newPage();
   await probe.goto(url); await probe.evaluate(() => window.ready);
   const duration = await probe.evaluate(() => window.DURATION); await browser.close();
   const total = Math.round(duration * FPS), N = Number(process.env.WORKERS || 4);
-  const suffix = LANG === 'fr' ? '' : '-' + LANG, noMusic = LANG.split('-')[0] === 'fr' ? 'sans-musique' : 'no-music';
+  const suffix = LANG === 'fr' ? '' : '-' + LANG, noMusic = (STORY ? LANG.slice(6) : LANG.split('-')[0]) === 'fr' ? 'sans-musique' : 'no-music';
   rmSync(frames, { recursive: true, force: true }); mkdirSync(frames, { recursive: true });
   const t0 = Date.now();
   await Promise.all(Array.from({ length: N }, (_, k) => new Promise((res, rej) => {

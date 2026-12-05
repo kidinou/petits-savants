@@ -17,6 +17,15 @@ and a family using it. 1080 × 1920, 30 fps. The first frame is a cover that say
     ("Mais attendez… le meilleur arrive !": a WAIT sticker, a flash, a zoom and a whoosh, `rehook` in `VARIANTS`),
     then the phone slate, the parents' side, and a "Télécharger / Download on Google Play" end card.
 
+- The story film, in 3D: `out/petits-savants-tiktok-story-fr.mp4` (45.8 s) and `out/petits-savants-tiktok-story-en.mp4`
+  (50.4 s). A story TikTok: a kid tells how, in his blocky town, "school is inside the TV", the fox jumps out of the
+  screen, the phone turns into a slate (the twist at 15–18 s), the fox goes through the roof, and switches the TV off
+  himself when screen time is over; it ends on the Google Play download. Built with three.js in `story/`:
+  `story/index.html` + `story/story.js` (the town, the living room, the family and the fox, built from boxes; 22 shots
+  cut on the voice's words), `story/story_data.py` (captions of 1 to 3 words and the shot times → `story/data-<lang>.js`),
+  `story/story_audio.py` (effects and music → `audio/mix-story-<lang>.wav`), `story/snap.mjs` (a contact sheet of one
+  frame per shot). Voices: "Julien – voix acting dynamique" (French), "VALF – Child, Young, Playful" (English).
+  Rebuild: `python3 story/story_data.py fr && python3 story/story_audio.py fr && node render.mjs story-fr`.
 - Thumbnails: `out/thumb-<cut>.png` (1080 × 1920), to upload as each video's cover. Made by `node thumbs.mjs`
   (`index.html#thumb`): the opening cover, moved inside the 3:4 middle that TikTok shows in profile grids, with a
   Google Play badge.
