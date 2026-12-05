@@ -29,6 +29,18 @@ and a family using it. 1080 × 1920, 30 fps. The first frame is a cover that say
   Thumbnails: `out/thumb-story-fr.png` and `out/thumb-story-en.png`, a staged shot of the fox leaping out of the TV,
   made by `node story/thumbs.mjs` (or `node story/thumbs.mjs <lang> <seconds> <out.png>` for a frame of the film).
   Titles and descriptions are in `PUBLICATION.md`.
+- The series, "The Fox's Secret Message": 10 episodes in 10 cities (Paris, Brussels, London, New York, Montreal,
+  Tokyo, Sydney, Dubai, Dakar, Kinshasa), in French and English: `out/series/<nn>-<city>-<fr|en>.mp4`. The fox needs
+  ten letters for a message to every kid; in each city a kid traces one letter on the phone slate, each episode
+  recalls the letters found so far (shown on top) and ends on the next city; episode 10 reveals SUPERSTARS.
+  `story/cities.py` holds the episodes and writes each voice script; `story/city.js` dresses each city (sky, houses,
+  trees, traffic, landmark, living room, family); `story/series.html` + `story/series.js` are the story film's scenes
+  made generic, with new shots (the secret, the dive into the TV, the letters in the sky, the party of the ten kids).
+  Each voice was generated once with ElevenLabs (a different voice per episode and language) and aligned locally with
+  faster-whisper (`story/align.py` → `audio/series/words-<id>.json`) when ElevenLabs gave no word times.
+  Rebuild one episode: `python3 story/story_data.py 05-montreal-fr && python3 story/story_audio.py 05-montreal-fr &&
+  node render.mjs 05-montreal-fr`; thumbnails: `node story/thumbs.mjs 01-paris-fr 01-paris-en …` →
+  `out/series/thumb-<id>.png`; contact sheet: `node story/snap.mjs 05-montreal-fr /tmp/sheet.png`.
 - Thumbnails: `out/thumb-<cut>.png` (1080 × 1920), to upload as each video's cover. Made by `node thumbs.mjs`
   (`index.html#thumb`): the opening cover, moved inside the 3:4 middle that TikTok shows in profile grids, with a
   Google Play badge.

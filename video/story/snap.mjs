@@ -1,4 +1,4 @@
-// Quick check: one frame per shot (or the times given) -> a contact sheet. node story/snap.mjs <lang> <out.png> [t ...]
+// Quick check: one frame per shot (or the times given) -> a contact sheet. node story/snap.mjs <lang or episode id> <out.png> [t ...]
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,7 +10,7 @@ const [lang = 'fr', out = '/tmp/sheet.png', ...ts] = process.argv.slice(2);
 const b = await chromium.launch({ args: ['--allow-file-access-from-files', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
 p.on('pageerror', e => console.log('ERR', e.message)); p.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') console.log(m.type(), m.text()); });
-await p.goto(`file://${here}/index.html?lang=${lang}`);
+await p.goto(lang.includes("-") ? `file://${here}/series.html?ep=${lang}` : `file://${here}/index.html?lang=${lang}`);
 await p.evaluate(() => window.ready);
 const times = ts.length ? ts.map(Number) : await p.evaluate(() => { const s = window.STORY.shots, o = window.STORY.off; return s.map((x, i) => i + 1 < s.length ? (x[1] + s[i + 1][1]) / 2 + o : x[1] + o + 1.5); });
 const dir = path.join(path.dirname(out), 'snaps'); mkdirSync(dir, { recursive: true });

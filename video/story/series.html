@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Petits Savants · la série</title>
+<style>
+@font-face { font-family: Fredoka; font-weight: 700; src: url(../../fonts/fredoka-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: Nunito; font-weight: 800; src: url(../../fonts/nunito-latin-800-normal.woff2) format("woff2"); }
+html, body { margin: 0; background: #000; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: Fredoka, Nunito, sans-serif; font-weight: 700; }
+#gl { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+.ov { position: absolute; inset: 0; pointer-events: none; }
+#vignette { background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 38%, rgba(10,6,30,.78) 100%); opacity: 0; }
+#flash { background: #fff; opacity: 0; }
+/* captions: a few words at a time, white with a thick outline, key words in yellow capitals */
+#cap { position: absolute; left: 60px; right: 60px; top: 1130px; text-align: center; font-size: 92px; line-height: 1.05; color: #fff;
+  -webkit-text-stroke: 16px #10131c; paint-order: stroke fill; text-shadow: 0 10px 0 rgba(0,0,0,.35); letter-spacing: .5px; }
+#cap .k { color: #ffd43b; text-transform: uppercase; font-size: 1.12em; }
+#cap.big { font-size: 118px; }
+/* stickers (no ads / no data) */
+.sticker { position: absolute; left: 50%; display: flex; align-items: center; gap: 22px; padding: 22px 40px; border-radius: 36px; background: #fff; color: #1c2340;
+  font-size: 64px; white-space: nowrap; box-shadow: 0 14px 0 rgba(0,0,0,.25); border: 8px solid #1c2340; transform-origin: 50% 50%; }
+.sticker .emo { font-size: 66px; }
+#st1 { top: 380px; } #st2 { top: 560px; }
+/* end card */
+#end { opacity: 0; }
+#end .logo { position: absolute; left: 0; right: 0; top: 230px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+#end .logo img { width: 170px; height: 170px; border-radius: 40px; box-shadow: 0 12px 0 rgba(0,0,0,.22); }
+#end .logo b { font-size: 112px; color: #fff; -webkit-text-stroke: 16px #10131c; paint-order: stroke fill; text-shadow: 0 10px 0 rgba(0,0,0,.3); }
+#end .logo span { font-size: 50px; color: #fff; -webkit-text-stroke: 10px #10131c; paint-order: stroke fill; }
+#cta { position: absolute; left: 130px; right: 130px; top: 1080px; height: 140px; border-radius: 44px; background: #22b24c; color: #fff; font-size: 56px;
+  display: flex; align-items: center; justify-content: center; gap: 20px; box-shadow: inset 0 -14px 0 #168a37, 0 16px 0 rgba(0,0,0,.25); border: 8px solid #10131c; }
+#cta svg { width: 58px; height: 58px; }
+#ctasub { position: absolute; left: 0; right: 0; top: 1250px; text-align: center; font-size: 48px; color: #fff; -webkit-text-stroke: 10px #10131c; paint-order: stroke fill; }
+#title { position: absolute; left: 40px; right: 40px; top: 210px; text-align: center; font-size: 104px; line-height: 1.02; color: #fff;
+  -webkit-text-stroke: 18px #10131c; paint-order: stroke fill; text-shadow: 0 12px 0 rgba(0,0,0,.3); }
+#title .k { color: #ffd43b; }
+#guides { display: none; }
+#sub { position: absolute; left: 0; right: 0; top: 470px; text-align: center; font-size: 58px; color: #fff; -webkit-text-stroke: 12px #10131c; paint-order: stroke fill; }
+/* the letters found so far */
+#hud { position: absolute; left: 50%; top: 190px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; opacity: 0; }
+#hud .badge { font-size: 38px; color: #fff; -webkit-text-stroke: 9px #10131c; paint-order: stroke fill; letter-spacing: 2px; text-transform: uppercase; }
+#tiles { display: flex; gap: 8px; width: max-content; }
+.tile { flex: none; width: 78px; height: 92px; border-radius: 20px; background: rgba(255,255,255,.28); border: 6px dashed rgba(255,255,255,.9); box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center; font-size: 66px; color: #1c2340; box-shadow: 0 8px 0 rgba(0,0,0,.18); }
+.tile.on { background: #ffd43b; border: 6px solid #10131c; }
+.tile.new { background: #ff8b3d; color: #fff; -webkit-text-stroke: 8px #10131c; paint-order: stroke fill; }
+#next { position: absolute; left: 50%; top: 1370px; padding: 22px 44px; border-radius: 40px; background: #ffd43b; color: #1c2340; font-size: 60px; white-space: nowrap;
+  border: 8px solid #10131c; box-shadow: 0 14px 0 rgba(0,0,0,.25); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <div id="vignette" class="ov"></div>
+  <div id="flash" class="ov"></div>
+  <div id="stickers" class="ov">
+    <div id="st1" class="sticker"><span class="emo">🚫</span><span data-s="noAds"></span></div>
+    <div id="st2" class="sticker"><span class="emo">🔒</span><span data-s="noData"></span></div>
+  </div>
+  <div id="end" class="ov">
+    <div class="logo"><img src="../../img/icon.png" alt=""><b>Petits Savants</b><span data-s="tagline"></span></div>
+    <div id="cta"><svg viewBox="0 0 24 24"><path d="M4 3.5v17a1 1 0 0 0 1.5.86l14.5-8.5a1 1 0 0 0 0-1.72L5.5 2.64A1 1 0 0 0 4 3.5z" fill="#fff"/></svg><span data-s="cta"></span></div>
+    <div id="ctasub" data-s="ctaSub"></div>
+    <div id="next" data-s="next"></div>
+  </div>
+  <div id="hud"><div class="badge" data-s="badge"></div><div id="tiles"></div></div>
+  <div id="title" data-s="title"></div>
+  <div id="sub" data-s="sub"></div>
+  <div id="cap"></div>
+</div>
+<script>
+  // ?ep=05-montreal-fr loads that episode's voice data
+  window.EP_ID = new URLSearchParams(location.search).get('ep') || '01-paris-fr';
+  document.write('<script src="data-' + window.EP_ID + '.js"><\/script>');
+</script>
+<script type="importmap">{ "imports": { "three": "../node_modules/three/build/three.module.js" } }</script>
+<script type="module" src="series.js"></script>
+</body>
+</html>

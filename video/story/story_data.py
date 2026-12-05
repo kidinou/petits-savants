@@ -33,9 +33,28 @@ RESPELL = {"/pəti": "Petits", "savɑ̃/": "Savants"}
 
 def norm(s): return re.sub(r"[^\w'’ ]", "", s.lower().replace("’", "'")).strip()
 
-def words(lang):
+def spread(raw):
+    """Words the aligner could not hear (laughs, whispers) come back with no length: share out the gap around them."""
+    real = lambda w: not (w["text"].startswith("[") and w["text"].endswith("]")) and any(c.isalnum() for c in w["text"])
+    i = 0
+    while i < len(raw):
+        if real(raw[i]) and raw[i]["end"] - raw[i]["start"] < 0.02:
+            j = i
+            while j < len(raw) and (not real(raw[j]) or raw[j]["end"] - raw[j]["start"] < 0.02): j += 1
+            run = [k for k in range(i, j) if real(raw[k])]
+            a = max([raw[k]["end"] for k in range(i) if real(raw[k]) and raw[k]["end"] - raw[k]["start"] >= 0.02] or [0.0]) + 0.15
+            b = (raw[j]["start"] if j < len(raw) else a + 0.4 * len(run)) - 0.1
+            if len(run) >= 2 and b - a > 0.2 * len(run):
+                step = (b - a) / len(run)
+                for q, k in enumerate(run): raw[k]["start"], raw[k]["end"] = a + q * step, a + (q + 0.85) * step
+            i = j
+        else: i += 1
+    return raw
+
+def words(lang, src=None):
     out = []
-    for w in json.loads((AUD / f"words-story-{lang}.json").read_text()):
+    raw = json.loads((src or AUD / f"words-story-{lang}.json").read_text())
+    for w in (spread(raw) if src else raw):
         t = w["text"].strip()
         if not t or (t.startswith("[") and t.endswith("]")): continue
         for k, v in RESPELL.items(): t = t.replace(k, v)
@@ -47,7 +66,7 @@ def words(lang):
             out.append([t, w["start"], w["end"]])
     return out
 
-def chunks(W, lang):
+def chunks(W, lang, key=None):
     """1 to 3 words per caption: a caption ends after punctuation, at 3 words or past 14 letters."""
     res, cur = [], []
     for i, w in enumerate(W):
@@ -56,7 +75,8 @@ def chunks(W, lang):
         nxt = W[i + 1][0] if i + 1 < len(W) else ""
         if re.search(r"[,.!?…:]$", w[0]) or len(cur) == 3 or len(text) + len(nxt) + 1 > 15 or not nxt:
             res.append({"start": cur[0][1], "end": cur[-1][2],
-                        "words": [[x[0], norm(x[0]).replace("'s", "") in KEY[lang] or norm(x[0]) in KEY[lang]] for x in cur]})
+                        "words": [[x[0], norm(x[0]).replace("'s", "") in (key or KEY[lang]) or norm(x[0]) in (key or KEY[lang])
+                                  or (key is not None and re.fullmatch(r"[A-Z][,.!:;…]*", x[0]) is not None)] for x in cur]})
             cur = []
     return res
 
@@ -79,5 +99,48 @@ def main(lang):
     for s in shots: print(f"{s[1] + OFF:6.2f}  {s[0]}")
     print(len(data["chunks"]), "captions;", data["duration"], "s")
 
+# ---------------------------------------------------------------- the series (story/cities.py)
+EP_KEY = {
+    "fr": "école télé renard secret message lettre lettres dix ville villes épisode leçon cinq exercices télécommande "
+          "téléphone briller qr code ardoise toit zéro pub aucune donnée superstars dernier dernière google play android tv".split(),
+    "en": "school tv fox secret message letter letters ten city cities episode lesson five exercises remote phone glow qr "
+          "code slate roof zero ads no data superstars final last google play android tv!".split(),
+}
+
+def episode(eid):
+    sys.path.insert(0, str(HERE)); import cities
+    n, lang = int(eid[:2]), eid[-2:]
+    e = cities.episode(n)
+    text, plan = cities.script(n, lang)
+    W = words(lang, AUD / "series" / f"words-{eid}.json")
+    flat = [norm(w[0]) for w in W]
+    same = lambda a, b: a == b or (len(b) > 2 and a.startswith(b)) or a.replace("'", "") == b.replace("'", "")
+    shots, i = [], 0
+    for name, anchor, hit in plan:
+        if anchor is None: shots.append([name, 0.0, None]); continue
+        p = anchor.split(); j = i
+        while not all(j + q < len(flat) and same(flat[j + q], p[q]) for q in range(len(p))):
+            j += 1
+            assert j < len(flat), f"{eid}: phrase not found: {anchor} (after {flat[i:i+6]})"
+        i = j; start = W[i][1]; h = None
+        if hit:
+            k = i
+            while k < len(flat) and not same(flat[k], hit): k += 1
+            assert k < len(flat), f"{eid}: hit not found: {hit}"
+            h = W[k][1]
+        shots.append([name, start, h]); i += len(p)
+    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                                str(AUD / "series" / f"voice-{eid}.mp3")], capture_output=True, text=True).stdout)
+    city = e[2] if lang == "fr" else e[3]
+    nxt = cities.EPISODES[n][2 if lang == "fr" else 3] if n < 10 else None
+    key = EP_KEY[lang] + [norm(c) for ep in cities.EPISODES for c in ep[2:4]] +           [norm(e[4]), norm(e[4]).replace("grâce", "grace")]
+    meta = {"n": n, "id": eid, "city": city, "cityId": e[1], "kid": e[4] if lang == "fr" else e[4].replace("Grâce", "Grace"),
+            "girl": e[5], "letter": cities.WORD[n - 1], "word": cities.WORD, "next": nxt}
+    data = {"lang": lang, "off": OFF, "voice": round(dur, 3), "duration": round(dur + OFF + 1.6, 2), "ep": meta,
+            "shots": shots, "chunks": chunks(W, lang, key), "words": W}
+    (HERE / f"data-{eid}.js").write_text("window.STORY = " + json.dumps(data, ensure_ascii=False) + ";\n")
+    print(eid, " ".join(f"{s[0]}@{s[1] + OFF:.1f}" + (f"!{s[2] + OFF:.1f}" if s[2] else "") for s in shots), data["duration"], "s")
+
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "fr")
+    a = sys.argv[1:] or ["fr"]
+    for x in a: (main if x in ("fr", "en") else episode)(x)

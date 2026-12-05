@@ -5,3 +5,6 @@ audio/take*.mp3
 out/*-sans-musique.mp4
 out/*-no-music.mp4
 __pycache__/
+audio/series/*.wav
+out/series/*-sans-musique.mp4
+out/series/*-no-music.mp4
