@@ -111,6 +111,39 @@ VARIANTS = {
             ["et aucune donnée collectée.", 29], *FR_END],
         "cuts": {9: (11.0, 23.18), 16: (30.55, 33.1)},   # no lesson and exercises, no gifts
     },
+    # the download one: a hook in the first second, a rehook at about 18 s (where views drop), a call to download
+    "fr-appli": {
+        "captions": [
+            ["Parents, regardez ça !", 0], ["Cette appli transforme la télé…", 1], ["en vraie petite école !", 2],
+            ["C'est Petits Savants :", 4], ["le programme de l'école,", 5], ["de la toute petite section", 7], ["au CE2.", 8],
+            ["D'abord, une vraie leçon :", 9], ["en images, et lue à voix haute.", 10], ["Puis, 5 exercices.", 11],
+            ["On répond avec la télécommande :", 12], ["1, 2, 3 ou 4 !", 13],
+            ["Mais attendez… le meilleur arrive !", 16],
+            ["On scanne le QR code,", 17], ["et hop !", 18], ["Le téléphone devient une ardoise.", 19], ["Rien à installer.", 20],
+            ["À chaque bonne réponse,", 21], ["je saute de joie !", 22],
+            ["Et pour vous, les parents :", 25], ["un temps d'écran limité,", 26], ["les progrès bien visibles,", 27], ["zéro pub,", 28],
+            ["et aucune donnée collectée.", 29],
+            ["Alors, téléchargez Petits Savants !", 30], ["151 leçons,", 31], ["de 2 à 9 ans,", 32], ["et c'est gratuit pour commencer.", 33],
+            ["Sur Google Play, pour Android TV !", 34]],
+        "cuts": {12: (19.45, 23.18), 19: (30.55, 33.1)},  # no mistake and retry, no gifts
+        "rehook": 12,
+    },
+    "en-appli": {
+        "captions": [
+            ["Parents, look at this!", 0], ["This app turns your TV…", 1], ["into a real little school!", 2],
+            ["This is Petits Savants:", 4], ["it follows the French curriculum,", 5], ["from nursery school", 7], ["to age 9.", 8],
+            ["First, a real lesson:", 9], ["in pictures, and read aloud.", 10], ["Then, 5 exercises.", 11],
+            ["You answer with the remote:", 12], ["1, 2, 3 or 4!", 13],
+            ["But wait… the best part is coming!", 16],
+            ["Scan the QR code,", 17], ["and voilà!", 18], ["The phone becomes a slate.", 19], ["Nothing to install.", 20],
+            ["With every right answer,", 21], ["I jump for joy!", 22],
+            ["And for you, parents:", 25], ["screen time limits,", 26], ["clear progress,", 27], ["zero ads,", 28],
+            ["and no data collected.", 29],
+            ["So download Petits Savants!", 30], ["151 lessons,", 31], ["for ages 2 to 9,", 32], ["free to start.", 33],
+            ["On Google Play, for Android TV!", 34]],
+        "cuts": {12: (19.45, 23.18), 19: (30.55, 33.1)},
+        "rehook": 12,
+    },
 }
 
 def film_map(groups, master, captions, cuts):
@@ -198,6 +231,9 @@ def main():
         v = VARIANTS[lang]
         groups = caption_groups(words_from_alignment(HERE / "audio" / f"words-{lang}.json", french=lang.startswith("fr")), [c for c, _ in v["captions"]])
         extra["map"] = film_map(groups, caption_groups(WORDS_FR, CAPTIONS_FR), v["captions"], v["cuts"])
+        if "rehook" in v:      # the caption that wins the viewer back: main.js and make_audio.py stage it
+            g = groups[v["rehook"]]
+            extra["rehook"] = [g[0][1], g[-1][2]]
     else:
         groups = caption_groups(words_from_alignment(HERE / "audio" / f"words-{lang}.json"), CAPTIONS_EN)
         assert len(groups) == len(CAPTIONS_FR), "every language needs the same captions as the French one"

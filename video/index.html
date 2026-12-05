@@ -159,6 +159,14 @@ svg.layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; 
 #bubble span.said { color: var(--ink); }
 #bubble span.now { color: var(--ink); }
 #bubble span.now::before { content: ""; position: absolute; left: -9px; right: -9px; top: 3px; bottom: 1px; border-radius: 16px; background: var(--sun); z-index: -1; }
+/* the rehook: a sticker that stops the scroll, over the whole frame */
+#rehook { position: absolute; inset: 0; pointer-events: none; visibility: hidden; }
+#rehook .flash { position: absolute; inset: 0; background: #fff; }
+#rehook .card { position: absolute; left: 80px; top: 290px; width: 920px; padding: 34px 30px 44px; border-radius: 52px; background: var(--sun);
+  border: 9px solid var(--ink); box-shadow: 0 20px 0 rgba(30, 43, 69, .28); text-align: center; transform-origin: 50% 50%; }
+#rehook b { display: block; font-size: 132px; line-height: 1.05; letter-spacing: -1px; }
+#rehook b .emo { font-size: 112px; }
+#rehook small { display: block; margin-top: 10px; font-size: 58px; color: var(--ink); }
 #fx { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; overflow: visible; }
 .star { position: absolute; left: 0; top: 0; width: 70px; height: 70px; margin: -35px; }
 #guides { position: absolute; inset: 0; pointer-events: none; display: none; }
@@ -261,6 +269,7 @@ svg.layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; 
   <div id="host"></div>
   <div id="bubble"></div>
   <div id="fx"></div>
+  <div id="rehook"><div class="flash"></div><div class="card"><b><span data-t="rehook">ATTENDEZ…</span> <span class="emo">👀</span></b><small data-t="rehookSub">le meilleur arrive !</small></div></div>
   <div id="guides"><div style="left:0;top:0;width:1080px;height:126px"></div><div style="left:0;top:1520px;width:1080px;height:400px"></div><div style="left:960px;top:126px;width:120px;height:1394px"></div><div style="left:0;top:126px;width:60px;height:1394px"></div></div>
 </div>
 <script src="node_modules/gsap/dist/gsap.min.js"></script>
@@ -268,6 +277,8 @@ svg.layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; 
 <script src="js/data-en.js"></script>
 <script src="js/data-fr-ecrans.js"></script>
 <script src="js/data-fr-ardoise.js"></script>
+<script src="js/data-fr-appli.js"></script>
+<script src="js/data-en-appli.js"></script>
 <script src="js/strings.js"></script>
 <script src="js/characters.js"></script>
 <script src="js/main.js"></script>

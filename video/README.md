@@ -12,6 +12,10 @@ and a family using it. 1080 × 1920, 30 fps. The first frame is a cover that say
     lire ?", screen time that counts; no phone slate.
   - `out/petits-savants-tiktok-fr-ardoise.mp4` (33.1 s): "Et si votre enfant apprenait à écrire… avec la télé ?",
     the phone that becomes a slate; no lesson, exercises or gifts.
+  - `out/petits-savants-tiktok-fr-appli.mp4` (43 s) and `out/petits-savants-tiktok-en-appli.mp4` (43.1 s): the
+    download video. Hook "Votre télé devient une école" / "Your TV becomes a school", a rehook at 18 s
+    ("Mais attendez… le meilleur arrive !": a WAIT sticker, a flash, a zoom and a whoosh, `rehook` in `VARIANTS`),
+    then the phone slate, the parents' side, and a "Télécharger / Download on Google Play" end card.
 
 - `index.html`, `js/` : the film, an HTML page drawn frame by frame (`window.renderAt(seconds)`).
   Open `index.html#play` (or `index.html?lang=en#play`) in a browser to watch it without sound;
@@ -36,7 +40,7 @@ To rebuild:
 
 ```bash
 npm install
-for v in fr en fr-ecrans fr-ardoise; do python3 build_data.py $v && python3 make_audio.py $v && node render.mjs $v; done
+for v in fr en fr-ecrans fr-ardoise fr-appli en-appli; do python3 build_data.py $v && python3 make_audio.py $v && node render.mjs $v; done
 ```
 
 To change the text of a voice: generate a new voice file, then update its word timings and captions in

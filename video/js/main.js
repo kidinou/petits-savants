@@ -143,7 +143,7 @@ $('#ov').innerHTML = `
       <text x="278" y="582" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="36" fill="#4A5874">1</text>
       <text x="393" y="694" text-anchor="middle" font-family="Noto Color Emoji" font-size="128">⚽</text>
     </g>
-    <g id="crop1" clip-path="url(#cp1)"><image href="${(STRINGS[LANG] && STRINGS[LANG].shots) || "../img/"}3-exercice.png" width="1920" height="1080"/></g>
+    <g id="crop1" clip-path="url(#cp1)"><image href="${window.STR.shots || "../img/"}3-exercice.png" width="1920" height="1080"/></g>
     ${focus(2)}${focus(3)}${focus(4)}
     <g id="good">
       <rect x="${cardX(3) - 12}" y="508" width="354" height="284" rx="42" fill="rgba(34,164,71,.14)" stroke="#22A447" stroke-width="14"/>
@@ -392,7 +392,7 @@ wave(F, 'aR', V(44.25), 7, -150, -112);
 // ---------------------------------------------------------------- per-frame work
 const fox = { all: $('#fox .f-all'), tail: $('#fox .f-tail'), aL: $('#fox .f-armL'), aR: $('#fox .f-armR'), head: $('#fox .f-head'),
   eyes: $('#fox .f-eyes'), smile: $('#fox .f-smile'), mouth: $('#fox .f-mouth'), hat: $('#fox .f-hat'), shadow: $('#fox .f-shadow') };
-const host = $('#host'), bubble = $('#bubble');
+const host = $('#host'), bubble = $('#bubble'), rehookEl = $('#rehook'), rehookCard = $('#rehook .card');
 const groups = VO.groups.map(g => ({ words: g, start: g[0][1], end: g[g.length - 1][2] }));
 let shown = -1;
 
@@ -475,6 +475,20 @@ function tick(t, ft) {
   const d = 462 * S.trace, px = d < 287 ? 990 : 990 + (d - 287), py = d < 287 ? 345 + d : 632;
   const fxp = (px + 70) * .46 - 351, fyp = py * .46 - 49.5;
   $('#finger').style.transform = `translate(${fxp - 27}px, ${fyp - 14}px) rotate(-20deg)`;
+
+  // the rehook: a white flash, the set punches in, a sticker slams down and wobbles until the line is said
+  if (VO.rehook) {
+    const [a, b] = VO.rehook, k = vt - a, on = k >= -0.05 && vt <= b + 0.3;
+    rehookEl.style.visibility = on ? 'visible' : 'hidden';
+    $('#room').style.scale = k >= 0 && k < 1.2 ? 1 + 0.06 * Math.exp(-k * 5) * Math.cos(k * 9) : '';
+    if (on) {
+      const kin = clamp((k + 0.05) / 0.22), out = clamp((vt - b - 0.1) / 0.2);
+      const sc = (0.35 + 0.65 * (1 + 2.2 * (kin - 1) ** 3 + 1.2 * (kin - 1) ** 2)) * (1 - 0.6 * out);
+      rehookCard.style.transform = `rotate(${-5 + Math.sin(k * 7) * 2.5}deg) scale(${sc + Math.sin(k * 11) * 0.015 * (1 - out)})`;
+      rehookCard.style.opacity = 1 - out;
+      rehookEl.querySelector('.flash').style.opacity = 0.85 * (1 - clamp((k + 0.05) / 0.3));
+    }
+  }
 
   // confetti
   for (const c of confetti) {

@@ -39,6 +39,25 @@ const STRINGS = {
     cta: 'Disponible sur Google Play', android: 'Pour Android TV',
     css: '#hook { top: 300px; font-size: 88px; } .floaty { translate: 0 56px; }',
   },
+  'fr-appli': {
+    title: 'Petits Savants · vidéo TikTok · téléchargez',
+    cover: 'Votre télé devient<br><span class="hl">une école</span> <span class="emo">📺</span>',
+    hook: '<span>Cette</span> <span>appli</span> <span>transforme</span><br><span>la</span> <span>télé</span><br>'
+        + '<span>en</span> <span>vraie</span> <span class="hl">petite</span> <span class="hl">école&nbsp;!</span>',
+    cta: 'Télécharger sur Google Play', android: 'Gratuit pour commencer · Android TV',
+    rehook: 'ATTENDEZ…', rehookSub: 'le meilleur arrive !',
+    css: '#hook { top: 330px; font-size: 100px; } #ecta { font-size: 48px; }',
+  },
+  'en-appli': {
+    base: 'en',
+    title: 'Petits Savants · TikTok video · download',
+    cover: 'Your TV becomes<br><span class="hl">a school</span> <span class="emo">📺</span>',
+    hook: '<span>This</span> <span>app</span> <span>turns</span><br><span>your</span> <span>TV</span> <span>into</span><br>'
+        + '<span>a</span> <span>real</span> <span class="hl">little</span> <span class="hl">school!</span>',
+    cta: 'Download on Google Play', android: 'Free to start · Android TV',
+    rehook: 'WAIT…', rehookSub: 'the best part is coming!',
+    css: '#hook { top: 330px; font-size: 98px; } #ec3 { left: 540px !important; translate: -50% 0; }',
+  },
   'fr-ardoise': {
     title: 'Petits Savants · vidéo TikTok · ardoise',
     stamp: 'On y apprend à écrire <span class="emo">✏️</span>',
@@ -50,7 +69,9 @@ const STRINGS = {
 };
 
 {
-  const s = STRINGS[window.LANG];
+  // a cut can start from another language's texts and screens (base)
+  const s = STRINGS[window.LANG] && { ...(STRINGS[STRINGS[window.LANG].base] || {}), ...STRINGS[window.LANG] };
+  window.STR = s || {};
   if (s) {
     document.documentElement.lang = window.LANG.split('-')[0];
     document.title = s.title;

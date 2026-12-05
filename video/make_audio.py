@@ -150,6 +150,10 @@ def make_sfx():
     for i, t in enumerate([34.0, 35.38, 36.86, 37.66]):
         P(V(t), .3, .2 if i % 2 else -.2); put(b, marimba(midi([76, 79, 81, 84][i]), .5), V(t) + .03, .13)
     W(V(39.3), .26)
+    if "rehook" in DATA:     # the rehook: a whoosh in, a stop, a little fanfare
+        t = DATA["rehook"][0] + OFF
+        put(b, whoosh(.3), t - .28, .3); put(b, sweep(900, 120, .22, 14), t, .22, -.2)
+        put(b, arp([84, 88, 91, 96], .06, 1.0), t + .1, .12)
     P(V(39.28)); P(V(40.0), .28, -.2); P(V(41.3), .28, .2); P(V(42.5), .28)
     put(b, arp([72, 76, 79, 84, 88, 91, 96], .055, 1.6), V(43.95), .14)          # the call to action
     put(b, noise_swept(.8, 3000, 7000, 5000), V(43.99), .07)
