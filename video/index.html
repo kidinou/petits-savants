@@ -147,6 +147,14 @@ svg.layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; 
 #eandroid { position: absolute; left: 0; top: 1314px; width: 1080px; text-align: center; color: #fff; font-size: 44px; }
 #eandroid:empty { display: none; }
 
+/* thumbnail (index.html#thumb): the cover inside TikTok's 3:4 grid crop, and where to get the app */
+#tbadge { display: none; }
+body.thumb #cover { top: 96px; }
+body.thumb #tbadge { display: flex; position: absolute; left: 0; top: 1078px; width: 1080px; justify-content: center; }
+#tbadge div { display: flex; align-items: center; gap: 16px; height: 104px; padding: 0 40px 0 32px; border-radius: 52px; background: var(--green); color: #fff;
+  font-size: 46px; box-shadow: inset 0 -10px 0 var(--green-dark), 0 14px 0 rgba(0, 0, 0, .14); white-space: nowrap; }
+#tbadge svg { width: 46px; height: 46px; }
+
 /* ---------- the host: fox and speech bubble ---------- */
 #host { position: absolute; left: 14px; top: 786px; width: 296px; height: 370px; transform-origin: 50% 97%; }
 #host svg { width: 296px; height: 370px; overflow: visible; }
@@ -184,6 +192,7 @@ svg.layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; 
       <div id="ctv"><img src="../img/3-exercice.png" alt=""></div>
       <div id="cstamp" data-t="stamp">De 2 à 9 ans</div>
     </div>
+    <div id="tbadge"><div><svg viewBox="0 0 24 24"><path d="M4 3.5v17a1 1 0 0 0 1.5.86l14.5-8.5a1 1 0 0 0 0-1.72L5.5 2.64A1 1 0 0 0 4 3.5z" fill="#fff"/></svg><span data-t="cta">Disponible sur Google Play</span></div></div>
     <div id="kicker"><div><span class="emo">👋</span><span data-t="kicker">Parents d'enfants de 2 à 9 ans</span></div></div>
     <h1 id="hook" data-t="hook"><span>Et</span> <span>si</span> <span>la</span> <span>télé</span><br><span>du</span> <span>salon</span> <span>devenait…</span><br><span class="hl">une</span> <span class="hl">petite</span> <span class="hl">école&nbsp;?</span></h1><i id="under"></i>
     <svg id="s1svg" class="layer" viewBox="0 0 1080 1920"></svg>

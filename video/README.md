@@ -17,6 +17,10 @@ and a family using it. 1080 × 1920, 30 fps. The first frame is a cover that say
     ("Mais attendez… le meilleur arrive !": a WAIT sticker, a flash, a zoom and a whoosh, `rehook` in `VARIANTS`),
     then the phone slate, the parents' side, and a "Télécharger / Download on Google Play" end card.
 
+- Thumbnails: `out/thumb-<cut>.png` (1080 × 1920), to upload as each video's cover. Made by `node thumbs.mjs`
+  (`index.html#thumb`): the opening cover, moved inside the 3:4 middle that TikTok shows in profile grids, with a
+  Google Play badge.
+
 - `index.html`, `js/` : the film, an HTML page drawn frame by frame (`window.renderAt(seconds)`).
   Open `index.html#play` (or `index.html?lang=en#play`) in a browser to watch it without sound;
   `#guides` shows the TikTok safe zones.

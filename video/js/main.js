@@ -512,5 +512,14 @@ function placeUnder() {
   Object.assign($('#under').style, { left: hook.offsetLeft + left - 10 + 'px', width: right - left + 20 + 'px', top: hook.offsetTop + top + last[0].offsetHeight * 0.98 + 'px' });
 }
 window.ready = Promise.all([document.fonts.ready, ...$$('img').map(i => i.decode().catch(() => {}))]).then(() => { placeUnder(); window.renderAt(0); return true; });
+// the thumbnail: the cover, with the family already won over
+window.thumb = () => {
+  document.body.classList.add('thumb');
+  window.renderAt(0);
+  Object.assign(P.leaF.s, { lid: 1, lean: 0, head: -4, mouth: 2 });
+  Object.assign(P.papaF.s, { mouth: 2, look: 5, head: 3, brow: -1 });
+  tick(0, FILM(0));
+};
+if (location.hash.includes('thumb')) window.ready.then(window.thumb);
 if (location.hash.includes('guides')) $('#guides').style.display = 'block';
 if (location.hash.includes('play')) { const t0 = performance.now(); const loop = () => { window.renderAt(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); }; window.ready.then(loop); }
